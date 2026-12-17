@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danh sách tính năng V1 · VNG Value · 17/12/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --page:#f4f4f2; --surface:#ffffff; --surface-2:#fafaf9;
+  --ink:#191919; --ink-2:#5c5c5c; --ink-3:#8c8c8c;
+  --line:#e4e4e2; --line-2:#efefed;
+  --accent:#BE541A; --accent-soft:#fff3ed; --accent-ink:#a04002;
+  --blue:#1b64be; --blue-soft:#eef4fc;
+  --good:#0a7d1c; --good-soft:#eafbec;
+  --warn:#805900; --warn-soft:#fef4e5;
+  --bad:#b42318; --bad-soft:#fdecea;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --page:#111111; --surface:#191919; --surface-2:#1e1e1e;
+    --ink:#efefef; --ink-2:#a6a6a6; --ink-3:#7a7a7a;
+    --line:#2e2e2e; --line-2:#252525;
+    --accent:#e2773a; --accent-soft:#2b1c13; --accent-ink:#f0a272;
+    --blue:#84b9f3; --blue-soft:#17202d;
+    --good:#5fd37a; --good-soft:#132a18;
+    --warn:#f0c052; --warn-soft:#2b2410;
+    --bad:#ff8a80; --bad-soft:#331816;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{padding:28px 28px 64px;max-width:1480px;margin:0 auto}
+
+.top{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:28px;line-height:1.2;margin:6px 0 6px;font-weight:700;letter-spacing:-.01em}
+.sub{margin:0;color:var(--ink-2);max-width:780px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:118px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:22px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--ink-2)}
+.kpi.full b{color:var(--good)} .kpi.part b{color:var(--warn)} .kpi.none b{color:var(--bad)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:14px;font-weight:600}
+.card p{margin:0 0 6px;color:var(--ink-2)}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:0;padding-left:18px;color:var(--ink-2)}
+.card li{margin-bottom:4px}
+.card li b{color:var(--ink);font-weight:600}
+.defs{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.defs li{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:start;color:var(--ink-2);margin:0}
+
+.tag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.full{background:var(--good-soft);color:var(--good)}
+.tag.part{background:var(--warn-soft);color:var(--warn)}
+.tag.none{background:var(--bad-soft);color:var(--bad)}
+.tag.st{background:var(--accent-soft);color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.tag.law{background:var(--blue-soft);color:var(--blue)}
+
+.toolbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;margin-bottom:6px;background:var(--page)}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--ink-2);padding:6px 11px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.seg button.on{background:var(--ink);color:var(--surface)}
+.seg button.on b{color:var(--surface)}
+.search{font:inherit;font-size:13px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:240px}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink-3)}
+.spacer{flex:1}
+.empty{display:none;padding:28px;text-align:center;color:var(--ink-2);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+
+h2.section{font-size:19px;margin:26px 0 4px}
+p.section{margin:0 0 12px;color:var(--ink-2);max-width:900px}
+
+.group{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+.ghead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.ghead h3{margin:0;font-size:17px;font-weight:700}
+.ghead .gcount{margin-left:auto;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;font-weight:600;color:var(--ink-2);text-align:left;padding:8px 12px;background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.code{font-size:12px;font-weight:600;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;width:58px}
+td.feat{min-width:360px}
+td.feat .name{font-weight:600;margin-bottom:2px}
+td.feat .desc{color:var(--ink-2);font-size:13px}
+td.src{font-size:12px;color:var(--ink-2);width:150px}
+td.src span{display:block;white-space:nowrap}
+td.demo{width:330px}
+td.demo .miss{margin-top:6px;font-size:12px;color:var(--warn)}
+td.demo .extra{margin-top:6px;font-size:12px;color:var(--ink-3)}
+td.demo .extra b{font-weight:600;color:var(--ink-2)}
+td.note{width:170px;font-size:12px;color:var(--ink-2)}
+td.note .tag{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{font-size:12px;text-decoration:none;padding:2px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);white-space:nowrap}
+.chip:hover{border-color:var(--accent);color:var(--accent-ink)}
+.chip::after{content:" ↗";color:var(--ink-3);font-size:11px}
+
+.excl td.feat{min-width:300px}
+.excl td.why{font-size:13px;color:var(--ink-2);width:300px}
+
+.foot{margin-top:18px;color:var(--ink-3);font-size:12px}
+.foot p{margin:0 0 4px}
+
+@media (max-width:1100px){ .cards{grid-template-columns:1fr} }
+@media (max-width:860px){
+  .wrap{padding:18px 14px 48px}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:auto !important}
+  tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:0}
+  td{border:0;padding:3px 0}
+  td.feat{min-width:0}
+  td.src span{display:inline;margin-right:8px}
+  td.note:empty{display:none}
+  .toolbar{position:static}
+  .search{min-width:0;flex:1 1 100%;order:-1}
+  .spacer{display:none}
+}
+@media print{
+  body{background:#fff;font-size:12px}
+  .toolbar{display:none !important}
+  .group,.card,.kpi{box-shadow:none;break-inside:avoid-page}
+  tr{break-inside:avoid}
+  .chip::after{content:""}
+  .wrap{padding:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="eyebrow">VNG Value · Version 1</div>
+      <h1>Danh sách tính năng V1</h1>
+      <p class="sub">Phạm vi V1: có đủ mọi tính năng của phần mềm DIP đang dùng, cả bản desktop lẫn bản web, và không thêm tính năng mới. Mỗi dòng ghi tính năng đó có ở đâu trong DIP, kèm nút mở thẳng màn demo.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <h3>Danh sách lấy từ đâu</h3>
+      <ul>
+        <li><b>DIP desktop · mục n:</b> 61 tính năng trong hợp đồng DIP desktop (2020).</li>
+        <li><b>DIP nâng cấp 2021 · mục n:</b> 13 hạng mục nâng cấp năm 2021.</li>
+        <li><b>DIP web 2025:</b> hợp đồng nâng cấp bản web năm 2025, nghiệm thu 26/08/2026.</li>
+        <li><b>DIP web:</b> khảo sát bản web đang chạy ngày 11/11/2026.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Cách đọc</h3>
+      <ul>
+        <li><b>Cột "Màn demo":</b> bấm nút để mở đúng màn trên demo. Mọi tính năng DIP đều có màn trên demo.</li>
+        <li><b>"Demo vẽ thêm":</b> phần trên màn đó là bổ sung, V1 không làm.</li>
+        <li><span class="tag st">Cần Value xác nhận</span> DIP có nhưng đang lỗi, chưa rõ còn dùng không, hoặc cần Value cho số liệu thật.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Value xem giúp</h3>
+      <ul>
+        <li>Tính năng nào <b>không còn dùng</b>, hoặc DIP đang có mà danh sách <b>còn thiếu</b>.</li>
+        <li>Trả lời các dòng <b>"Cần Value xác nhận"</b>. "Câu N" là số câu trong file câu hỏi gửi kèm.</li>
+        <li>Gửi góp ý về Linh <b>trước 16h thứ 6, 18/12</b>. Anh Hoàng Anh là đầu mối tổng hợp.</li>
+      </ul>
+      <p style="margin-top:8px">Demo vẽ rộng hơn V1: danh sách cuối trang là phần bổ sung, <b>không làm ở V1</b>. <a href="https://phamlinh278work.github.io/vng-value-prototype/#s-19-33725" target="_blank" rel="noopener">Xem các luồng đề xuất ↗</a></p>
+    </div>
+  </section>
+
+  <div class="toolbar" role="toolbar" aria-label="Lọc danh sách">
+    <div class="seg" id="seg"></div>
+    <input class="search" id="q" type="search" placeholder="Tìm tính năng, mã, mục DIP…" aria-label="Tìm tính năng">
+    <span class="spacer"></span>
+    <button class="btn" id="csv" type="button">Tải CSV</button>
+    <button class="btn" type="button" onclick="window.print()">In</button>
+    <a class="btn" id="demo" target="_blank" rel="noopener">Mở demo ↗</a>
+  </div>
+
+  <main id="list"></main>
+  <div class="empty" id="empty">Không có tính năng nào khớp bộ lọc.</div>
+
+  <h2 class="section">Có trên demo nhưng là phần bổ sung, không đưa vào V1</h2>
+  <p class="section">DIP không có các phần dưới đây. Demo vẽ để Value xem trước; V1 không làm. Mục gắn nhãn <span class="tag law">Pháp lý</span> liên quan quy định hiện hành: Value và pháp chế cho ý kiến có cần làm sớm hơn không.</p>
+  <section class="group excl" id="excl"></section>
+
+  <footer class="foot">
+    <p>Nguồn: hợp đồng DIP desktop 2020 và biên bản nghiệm thu 2021, phụ lục nâng cấp 2021, hợp đồng nâng cấp DIP web 2025, khảo sát DIP web ngày 11/11/2026, họp ngày 09/11/2026.</p>
+    <p>Phần desktop (nhân viên, kế toán, chăm sóc khách hàng) mới đọc từ hợp đồng, chưa xem tận mắt. Đề nghị một buổi xem DIP desktop cùng kế toán để đối chiếu.</p>
+    <p>PO lập ngày 17/12/2026.</p>
+  </footer>
+</div>
+
+<script>
+const DEMO = 'https://phamlinh278work.github.io/vng-value-prototype/';
+
+const GROUPS = [
+  {id:'A', name:'Hệ thống và người dùng'},
+  {id:'B', name:'Nhân viên'},
+  {id:'C', name:'Khách hàng'},
+  {id:'D', name:'Đối tác giới thiệu (đơn vị môi giới)'},
+  {id:'E', name:'Hợp đồng và giao việc'},
+  {id:'F', name:'Lịch hẹn'},
+  {id:'G', name:'Định giá tài sản'},
+  {id:'H', name:'Chứng thư, kiểm soát, bàn giao'},
+  {id:'I', name:'Biểu mẫu in'},
+  {id:'J', name:'Kế toán: hoa hồng, công nợ, quỹ'},
+  {id:'K', name:'Báo cáo'},
+  {id:'L', name:'Chăm sóc khách hàng qua email, SMS'}
+];
+
+/* src: có ở đâu trong DIP · s: màn demo [mã, nhãn]
+   miss: còn thiếu trên demo · extra: demo vẽ thêm (bổ sung, không làm V1) · st: cần Value xác nhận */
+const F = [
+  /* A. Hệ thống */
+  {c:'A-01', n:'Đăng nhập, chọn đơn vị, năm làm việc, ngôn ngữ', src:['DIP web'],
+   d:'Chọn đơn vị (chi nhánh), toàn bộ dữ liệu lọc theo đơn vị; chọn năm làm việc; Tiếng Việt hoặc English; thu gọn menu; đăng xuất.',
+   s:[['s-1-21780','Đăng nhập'],['s-1-21840','Chọn đơn vị'],['s-19-41635','Menu tài khoản']]},
+  {c:'A-02', n:'Tài khoản người dùng', src:['DIP desktop · mục 2, 4, 6'],
+   d:'Cấp tài khoản, mở hoặc khóa tài khoản, đổi mật khẩu, đặt lại mật khẩu.',
+   s:[['s-19-58025','Người dùng'],['s-19-40894','Đổi mật khẩu']], miss:'Admin đặt lại mật khẩu cho người khác.'},
+  {c:'A-03', n:'Phân quyền theo nhóm và theo từng nhân viên', src:['DIP desktop · mục 3, 5, 11'],
+   d:'Phân quyền chi tiết tới từng nhóm người dùng và từng nhân viên; bảo mật đến từng người dùng.',
+   s:[['s-19-58025','Ma trận phân quyền']], miss:'Phân quyền riêng cho từng nhân viên (demo mới có theo vai trò).', st:'Ma trận quyền trên demo là ví dụ. Value cho quyền thật của từng vai trò (câu 39).'},
+  {c:'A-04', n:'Danh mục hệ thống tự thiết lập', src:['DIP desktop · mục 1, 27, 28','DIP web'],
+   d:'Các danh mục dùng trong form: mục đích thẩm định, phương pháp thẩm định, căn cứ pháp lý, cơ sở giá trị, loại hình tài sản, loại tài sản, nguồn vốn, nhóm đối tác, xưng hô, đơn vị hành chính.',
+   s:[], miss:'Chưa có màn quản lý danh mục.'},
+  {c:'A-05', n:'Thông báo công việc tự động', src:['DIP nâng cấp 2021 · mục 8','DIP web 2025'],
+   d:'Thông báo khi có việc liên quan (được duyệt, được giao, chấm xong…); nhận thông báo lịch hẹn như trên phần mềm.',
+   s:[['s-19-33241','Bảng thông báo'],['s-19-32308','Trang thông báo']]},
+  {c:'A-06', n:'Thành phần dùng chung của các danh sách', src:['DIP web','DIP desktop · mục 20, 36'],
+   d:'Bộ lọc chi nhánh và kỳ (tháng, quý, 6 tháng, năm, tuần, khoảng ngày…); lọc nhanh từng cột; phân trang 100–5.000 dòng; ô chọn có tìm kiếm, thêm nhanh, sửa nhanh; xuất Excel; chi tiết hiện bên dưới hoặc bên phải.',
+   s:[['s-1-25822','Ví dụ: danh sách hợp đồng'],['s-1-16077','Ô chọn khách hàng']], miss:'Bộ lọc kỳ đầy đủ và lọc từng cột chưa vẽ.'},
+  {c:'A-07', n:'Cấu hình menu footer', src:['DIP web'],
+   d:'Mục trong menu người dùng của bản web.',
+   s:[], st:'Trên DIP web trang này đang lỗi (dừng ở "Authorizing…"). Value dùng mục này để làm gì, còn cần không?'},
+
+  /* B. Nhân viên */
+  {c:'B-01', n:'Thông tin nhân viên theo phòng ban, nhóm', src:['DIP desktop · mục 7, 8'],
+   d:'Quản lý chi tiết thông tin người dùng; nhân viên chia theo phòng ban và nhóm.',
+   s:[['s-19-59264','Nhân viên']]},
+  {c:'B-02', n:'Nhiệm vụ, lịch làm việc và nhắc lịch của nhân viên', src:['DIP desktop · mục 9, 10'],
+   d:'Giao nhiệm vụ, lịch làm việc của nhân viên; tự nhắc lịch làm việc.',
+   s:[['s-19-59264','Cột lịch làm việc']], miss:'Màn nhiệm vụ và nhắc lịch làm việc.'},
+  {c:'B-03', n:'Chuyển quyền quản lý khách hàng và giao dịch', src:['DIP desktop · mục 12, 34'],
+   d:'Chuyển khách hàng, giao dịch từ nhân viên này sang nhân viên khác; theo dõi lịch sử chuyển quyền theo phòng ban, nhân viên.',
+   s:[], miss:'Chưa có màn chuyển quyền và lịch sử chuyển quyền.'},
+  {c:'B-04', n:'Khai báo hoa hồng nhân viên theo bậc thang', src:['DIP desktop · mục 13'],
+   d:'Hoa hồng theo phòng ban hoặc từng nhân viên, theo chỉ tiêu (bậc thang), theo điều kiện ghi nhận doanh số nội bộ.',
+   s:[['s-19-59264','Bậc hoa hồng']], st:'Bậc 15/20/25% trên demo là số minh họa. Value gửi bậc thật (câu 39).'},
+
+  /* C. Khách hàng */
+  {c:'C-01', n:'Danh mục khách hàng cá nhân và doanh nghiệp', src:['DIP desktop · mục 24, 25','DIP web','DIP web 2025'],
+   d:'Phân loại cá nhân hoặc doanh nghiệp (tự đổi trường CCCD hoặc MST), doanh nghiệp tổng, mã khách (đang dùng số CCCD hoặc MST, có nút sinh mã), họ tên, điện thoại, email, CCCD, ngày cấp, nơi cấp, MST, ngày sinh, địa chỉ, nghề nghiệp, đại diện pháp luật, người giao dịch; ngưng sử dụng thay cho xóa; thêm nhanh từ form hợp đồng.',
+   s:[['s-1-17351','Danh sách'],['s-1-18422','Thêm khách hàng'],['s-19-51476','Chi tiết']],
+   extra:'mã khách nội bộ KH000123 (câu 14).'},
+  {c:'C-02', n:'Tài sản thẩm định và lịch sử giao dịch của khách', src:['DIP desktop · mục 26, 30'],
+   d:'Xem các tài sản đã thẩm định và các hợp đồng, giao dịch của từng khách.',
+   s:[['s-19-51476','Chi tiết khách hàng']]},
+  {c:'C-03', n:'Nhật ký chăm sóc khách hàng và quá trình khảo sát', src:['DIP desktop · mục 29'],
+   d:'Ghi nhật ký chăm sóc; trạng thái khách theo danh mục (thu thập dữ liệu, sale chốt ký, ký hợp đồng); đính biên bản khảo sát; gắn phiếu thu, phiếu chi.',
+   s:[], miss:'Chưa có màn nhật ký chăm sóc và trạng thái khách.'},
+  {c:'C-04', n:'Đơn vị giới thiệu và nhân viên chăm sóc của khách', src:['DIP desktop · mục 33'],
+   d:'Ghi khách do đối tác nào giới thiệu, nhân viên nào chăm sóc.',
+   s:[['s-19-51476','Chi tiết khách hàng']], miss:'Trường đơn vị giới thiệu và nhân viên chăm sóc trên hồ sơ khách.'},
+  {c:'C-05', n:'Phân loại khách theo tiềm năng, khu vực, nguồn đến', src:['DIP desktop · mục 38'],
+   d:'Phân loại khách theo mức độ tiềm năng, theo khu vực, theo nguồn đến (chủ yếu là đơn vị môi giới giới thiệu).',
+   s:[], miss:'Chưa có trường và bộ lọc phân loại.'},
+  {c:'C-06', n:'Nhập khách hàng từ Excel, xuất Excel', src:['DIP desktop · mục 36, 37'],
+   d:'Nhập hàng loạt khách hàng bằng file Excel; xuất nhanh danh sách.',
+   s:[['s-1-17351','Nút Xuất Excel']], miss:'Nhập từ Excel.'},
+  {c:'C-07', n:'Kiểm tra trùng khách hàng', src:['DIP nâng cấp 2021 · mục 1'],
+   d:'Khách hàng và môi giới là 2 danh mục riêng; kiểm tra trùng theo mã và tên khi thêm.',
+   s:[], miss:'Chưa vẽ cảnh báo trùng.'},
+
+  /* D. Đối tác */
+  {c:'D-01', n:'Danh mục đối tác giới thiệu', src:['DIP desktop · mục 14, 15, 16','DIP web','DIP web 2025'],
+   d:'Đối tác cá nhân hoặc doanh nghiệp (khoảng 95% là ngân hàng); thêm, sửa, xóa, khóa; tên, MST, điện thoại, email, địa chỉ, đại diện pháp luật; nhóm (khách thường, VIP, cộng tác viên, doanh nghiệp tự liên hệ, môi giới ngân hàng).',
+   s:[['s-1-17583','Danh sách'],['s-1-19488','Thêm đối tác'],['s-1-19284','Chi tiết']]},
+  {c:'D-02', n:'Chi nhánh, phòng ban, người liên hệ của đối tác', src:['DIP desktop · mục 16, 17','DIP web'],
+   d:'Chi nhánh, phòng, cán bộ tín dụng; người đại diện (tên, điện thoại, email, chức vụ, ngày sinh); chọn phòng ban khi lập hợp đồng.',
+   s:[['s-1-19284','Tab phòng ban'],['s-1-19619','Thêm người liên hệ']]},
+  {c:'D-03', n:'Tỷ lệ hoa hồng môi giới', src:['DIP desktop · mục 18','DIP web'],
+   d:'Khai báo hoa hồng cho đối tác, tùy biến % theo giá trị hợp đồng; dùng để tính hoa hồng trong hợp đồng.',
+   s:[['s-1-19488','Ô tỷ lệ hoa hồng']], miss:'Mức % thay đổi theo giá trị hợp đồng (demo mới có 1 tỷ lệ).'},
+  {c:'D-04', n:'Nhật ký chăm sóc đối tác', src:['DIP desktop · mục 21'],
+   d:'Ghi nhật ký làm việc, chăm sóc với từng đơn vị môi giới.',
+   s:[], miss:'Chưa có màn.'},
+  {c:'D-05', n:'Khách do đối tác giới thiệu, tài liệu của đối tác', src:['DIP desktop · mục 22, 23'],
+   d:'Danh sách khách hàng mà đối tác đã giới thiệu; tài liệu liên quan tới đối tác.',
+   s:[['s-1-19284','Chi tiết đối tác']], miss:'Danh sách khách được giới thiệu và tab tài liệu (demo mới có số hợp đồng giới thiệu).'},
+  {c:'D-06', n:'Nhập đối tác từ Excel, xuất Excel', src:['DIP desktop · mục 19, 20'],
+   d:'Nhập hàng loạt đối tác bằng file Excel; xuất nhanh danh sách.',
+   s:[['s-1-17583','Nút Xuất Excel']], miss:'Nhập từ Excel.'},
+
+  /* E. Hợp đồng */
+  {c:'E-01', n:'Danh sách hợp đồng', src:['DIP web','DIP web 2025'],
+   d:'Lưới nhiều cột (thông tin hợp đồng, tài sản, khách, giá trị, NV kinh doanh, NV nghiệp vụ, đối tác, người duyệt…); lọc theo chi nhánh và kỳ, mặc định 3 tháng gần nhất.',
+   s:[['s-1-25822','Danh sách hợp đồng']]},
+  {c:'E-02', n:'Thêm, sửa, xóa hợp đồng', src:['DIP web','DIP desktop · mục 40','DIP web 2025'],
+   d:'Khách hàng (chọn, thêm nhanh, sửa nhanh), loại hợp đồng, nguồn việc, NV kinh doanh, đối tác và phòng ban, tài sản thẩm định, loại hình tài sản (8 loại), nguồn vốn, thời điểm thẩm định, mục đích (khoảng 20 giá trị), số hợp đồng tự sinh VYYMM#### sửa được, tên, ngày ký, thời gian thực hiện, loại tiền, điều khoản thanh toán, đối tượng thanh toán.',
+   s:[['s-1-8292','Thêm hợp đồng'],['s-1-16077','Chọn khách hàng'],['s-1-23184','Đã lưu']],
+   extra:'cơ sở giá trị, bên sử dụng kết quả, hiệu lực chứng thư ngay trên hợp đồng (câu 25, 31).'},
+  {c:'E-03', n:'Giá trị hợp đồng và các trường tiền', src:['DIP web'],
+   d:'Giá trị hợp đồng, VAT (mặc định 8%), tiền chưa VAT, phụ phí phát sinh, doanh thu thuần, thuế TNDN chiết khấu, hoàn tiền khách, doanh thu thực tính hoa hồng, tỷ lệ và tiền hoa hồng đối tác, thuế TNCN hoa hồng, chi phí khảo sát, doanh thu ròng.',
+   s:[['s-1-14373','Chi tiết hợp đồng']], miss:'Demo mới vẽ 5 trường chính; V1 cần đủ các trường như DIP.', st:'Value gửi công thức các trường tiền đang dùng.'},
+  {c:'E-04', n:'Duyệt, hủy duyệt, hủy hợp đồng', src:['DIP desktop · mục 39','DIP web','DIP web 2025'],
+   d:'GĐ kinh doanh duyệt, duyệt rồi mới được in; hủy duyệt về Chưa duyệt; hủy hợp đồng thì dừng mọi tính giờ, ghi doanh số ở tháng hủy theo số tiền thực thu; lưu người và ngày duyệt.',
+   s:[['s-1-23132','Xác nhận duyệt'],['s-1-16258','Hủy hợp đồng'],['s-1-14760','Đã hủy']]},
+  {c:'E-05', n:'Trạng thái Hoàn thành / Chưa hoàn thành', src:['DIP web'],
+   d:'Người dùng đặt hợp đồng hoàn thành hoặc chưa.',
+   s:[['s-1-25822','Lọc Hoàn thành']]},
+  {c:'E-06', n:'Biên bản giao việc và phân công chuyên viên', src:['DIP desktop · mục 39, 40','DIP nâng cấp 2021 · mục 4','DIP web 2025'],
+   d:'Duyệt xong thì tạo biên bản giao việc (có thời gian thực hiện tạm tính); phòng Nghiệp vụ phân công chuyên viên; người thẩm định là người được phân công cuối cùng ở tab Phân công.',
+   s:[['s-1-22363','Chưa phân công'],['s-1-22968','Phân công'],['s-1-22216','Đã giao việc']],
+   extra:'chọn TĐV theo điều kiện hành nghề, xem tải việc và lịch nghỉ, xác nhận không xung đột lợi ích.'},
+  {c:'E-07', n:'Tài liệu của hợp đồng', src:['DIP desktop · mục 43','DIP web','DIP web 2025'],
+   d:'Lưu file hợp đồng và giấy tờ, dễ tìm; tải nhiều file cùng lúc, không bắt đặt tên.',
+   s:[['s-1-15215','Tab Tài liệu'],['s-1-16231','Tải lên']]},
+  {c:'E-08', n:'Ghi chú hợp đồng', src:['DIP web','DIP web 2025'],
+   d:'Nhật ký ghi chú, lưu nhân viên và thời điểm.',
+   s:[['s-1-15354','Tab Ghi chú']]},
+  {c:'E-09', n:'Lịch sử giao dịch và các bước của hợp đồng', src:['DIP web 2025','DIP nâng cấp 2021 · mục 11, 12'],
+   d:'Lịch sử giao dịch của hợp đồng (có mã đề nghị thanh toán); các bước chưa hoàn thành; tab Chứng thư có người duyệt, ngày duyệt.',
+   s:[['s-1-26245','Chi tiết, thanh tiến trình']], miss:'Tab lịch sử giao dịch và tab chứng thư của hợp đồng.'},
+  {c:'E-10', n:'Tiến độ thanh toán của hợp đồng', src:['DIP desktop · mục 41'],
+   d:'Theo dõi các đợt thanh toán của hợp đồng.',
+   s:[['s-19-42920','Công nợ theo kỳ']], miss:'Tiến độ thanh toán ngay trên hợp đồng.'},
+  {c:'E-11', n:'Điều kiện ghi nhận hoa hồng và phân bổ doanh thu', src:['DIP desktop · mục 40, 44'],
+   d:'Tích tay: đủ điều kiện nội bộ (hoa hồng sale), đủ điều kiện đối tác (hoa hồng môi giới), không đủ. Khách cá nhân ghi theo giá trị hợp đồng; ngân hàng trả thay cần biên bản đối chiếu nợ, khi đó ghi 100%; pháp nhân hoặc xử lý nợ: kỳ đầu bằng tiền tạm ứng, các kỳ sau chia đều phần còn lại.',
+   s:[['s-19-48021','Hoa hồng']]},
+  {c:'E-12', n:'Kiểm tra trùng tài sản thẩm định', src:['DIP web 2025'],
+   d:'Nút trên danh sách hợp đồng: chọn một hợp đồng, trả về các hợp đồng khác có cùng nội dung "Tài sản thẩm định".',
+   s:[], miss:'Chưa vẽ.'},
+  {c:'E-13', n:'Tạo chứng thư từ hợp đồng', src:['DIP web 2025'],
+   d:'Nút "Tạo chứng thư" từ hợp đồng phòng Nghiệp vụ.',
+   s:[['s-1-23015','Tạo chứng thư']], extra:'chỉ tạo được khi bảng tính đã khóa.'},
+  {c:'E-14', n:'Hủy hợp đồng qua Excel', src:['DIP web'],
+   d:'Nút "HỦY HĐ EXCEL" trên danh sách hợp đồng.',
+   s:[], st:'Trên DIP web nút này bị ẩn nhãn. Value dùng nút này để làm gì?'},
+
+  /* F. Lịch hẹn */
+  {c:'F-01', n:'Lịch hẹn và tự động nhắc', src:['DIP desktop · mục 31, 32','DIP web','DIP web 2025'],
+   d:'Lịch hẹn giữa nhân viên và khách: tiêu đề, mô tả, thời gian, nhắc lại, gắn số hợp đồng; tự nhắc khi sắp đến giờ; xem danh sách trên web.',
+   s:[['s-1-17082','Danh sách'],['s-19-39888','Thêm lịch hẹn'],['s-19-40954','Chi tiết']]},
+  {c:'F-02', n:'Tài liệu của lịch hẹn', src:['DIP web','DIP desktop · mục 29'],
+   d:'Đính kèm ảnh và biên bản khảo sát vào lịch hẹn.',
+   s:[['s-19-40954','Tài liệu đính kèm']], extra:'biên bản khảo sát điện tử có ảnh GPS và chữ ký.'},
+
+  /* G. Định giá */
+  {c:'G-01', n:'Tài sản thẩm định', src:['DIP web','DIP web 2025'],
+   d:'Danh sách, chọn nhiều dòng; thêm tài sản: tên, tỉnh/TP → xã/phường, địa chỉ, tọa độ dán vào tự tách, hợp đồng, loại tài sản (khoảng 21 loại), mẫu định giá, link tin đăng, liên hệ, trạng thái; một hợp đồng nhiều tài sản; trường chi tiết cho đất và chung cư.',
+   s:[['s-1-8542','Danh sách'],['s-1-8883','Thêm tài sản']]},
+  {c:'G-02', n:'Hạng mục tài sản', src:['DIP web'],
+   d:'Tên hạng mục, chất lượng còn lại, đơn giá, số lượng, giá trị, có định giá hay không.',
+   s:[['s-1-8883','Tab hạng mục']]},
+  {c:'G-03', n:'Gắn tài sản so sánh từ kho', src:['DIP web'],
+   d:'Chọn nhiều tài sản so sánh từ kho vào tài sản thẩm định.',
+   s:[['s-1-9193','Tab tài sản so sánh'],['s-1-15772','Chọn từ kho']], extra:'cần tối thiểu 3, cảnh báo xa hơn 2 km hoặc cũ hơn 12 tháng.'},
+  {c:'G-04', n:'Bảng tính so sánh theo mẫu', src:['DIP web','DIP web 2025'],
+   d:'Bảng tài sản thẩm định với TSSS 1…n theo mẫu định giá; công thức theo mã dòng; tỷ lệ và mức điều chỉnh từng yếu tố; khống chế mức giá chỉ dẫn; giá trị cuối. Hai cách tính: lấy trung bình, hoặc chọn khoảng giá.',
+   s:[['s-1-13275','Bảng tính'],['s-23-122320','Ô bắt buộc']], miss:'Cách tính "chọn khoảng giá".',
+   extra:'khóa theo phiên bản, mở lại phải ghi lý do, báo lệch với kho TSSS.'},
+  {c:'G-05', n:'Thông báo kết quả sơ bộ', src:['DIP web','DIP web 2025'],
+   d:'In thông báo sơ bộ theo mẫu sơ bộ của từng mẫu định giá.',
+   s:[['s-1-15898','Thông báo sơ bộ']], extra:'TĐV duyệt gửi.'},
+  {c:'G-06', n:'Kho tài sản so sánh (tài sản mẫu)', src:['DIP web','DIP web 2025'],
+   d:'Kho dùng chung, phân loại theo loại tài sản; vị trí, tọa độ, người liên hệ, giá rao bán, tỷ lệ giao dịch thành công, giá đã giao dịch; chỉ tiêu theo mã (RONG, DAI, TONG_DIEN_TICH_DAT, TONG_GT…); tab hạng mục; tab tài liệu (ảnh, tin đăng).',
+   s:[['s-1-16387','Danh sách'],['s-1-16641','Thêm mới'],['s-19-39348','Chi tiết'],['s-1-16775','Chỉ tiêu']]},
+  {c:'G-07', n:'Mẫu định giá và mẫu sơ bộ', src:['DIP web'],
+   d:'Mẫu theo loại tài sản, có phiên bản; cấu trúc Section → Group (nhiều cấp) → Row; loại dòng nhập, công thức, tiêu đề, ghi chú, dòng trống; công thức [mã dòng], áp dụng theo cột hoặc dòng; sửa mẫu sơ bộ (chọn dòng, kéo đổi thứ tự).',
+   s:[['s-1-17959','Danh sách mẫu'],['s-1-18150','Cấu hình mẫu'],['s-1-18898','Sửa dòng'],['s-1-19005','Mẫu sơ bộ']]},
+  {c:'G-08', n:'Yếu tố so sánh và loại so sánh', src:['DIP web'],
+   d:'Danh mục yếu tố so sánh (mã, tên, phân loại) dùng trong dòng của mẫu; loại so sánh là danh mục cha.',
+   s:[['s-1-20169','Yếu tố'],['s-1-20636','Thêm yếu tố'],['s-1-20390','Loại so sánh'],['s-1-20685','Thêm loại']]},
+  {c:'G-09', n:'Ghim tài sản lên bản đồ', src:['DIP web 2025','DIP web'],
+   d:'Lọc tài sản theo tỉnh → xã → địa chỉ rồi ghim lên bản đồ, mở bản đồ ngay trong cửa sổ định giá.',
+   s:[], miss:'Chưa vẽ.', st:'G-MAP trên DIP web đang không tải được; họp 09/11 nói để sau. Value có cần ở V1 không?'},
+  {c:'G-10', n:'Gọi AI hỗ trợ', src:['DIP web 2025','DIP web'],
+   d:'Dùng tài khoản AI của công ty, gửi câu hỏi và nhận câu trả lời ngay trên màn tài sản.',
+   s:[], miss:'Chưa vẽ.', st:'Họp 09/11 nói để sau. Value đang dùng Gọi AI để làm gì, có cần ở V1 không?'},
+
+  /* H. Chứng thư */
+  {c:'H-01', n:'Danh sách chứng thư', src:['DIP web'],
+   d:'Cột xác nhận, chấm điểm, TĐV, đại diện pháp luật, số và ngày chứng thư, khách, tổng giá trị, người duyệt, cờ đã in, đã đóng dấu, đã bàn giao; lọc 3 tháng gần nhất.',
+   s:[['s-1-11602','Danh sách chứng thư']]},
+  {c:'H-02', n:'Sửa chứng thư', src:['DIP web'],
+   d:'Khách hàng, TĐV, người đại diện pháp luật, NV nghiệp vụ, căn cứ pháp lý, giả thiết, loại tài sản; số và ngày chứng thư, ngoại tệ và tỷ giá, hợp đồng, mục đích, cơ sở giá trị, phương pháp (chọn nhiều), thời gian hiệu lực, tổng giá trị; chi tiết tài sản lấy từ tài sản thẩm định.',
+   s:[['s-1-11886','Chi tiết chứng thư']], miss:'Ngoại tệ và tỷ giá.',
+   extra:'số chứng thư cấp khi chấm Đạt; hiệu lực tối đa 6 tháng.'},
+  {c:'H-03', n:'Xác nhận chứng thư', src:['DIP web'],
+   d:'Chưa xác nhận → Đã xác nhận, chuyển sang phòng Kiểm soát.',
+   s:[['s-1-11886','Nút Xác nhận']], extra:'kiểm tra trước khi nộp (Lỗi, Cảnh báo, Ghi chú), chọn kiểm soát viên, kiểm soát 2 cấp.'},
+  {c:'H-04', n:'Kiểm soát chấm đạt', src:['DIP web','DIP nâng cấp 2021 · mục 5, 9'],
+   d:'Trạng thái Chưa xem / Đang xem – chờ bổ sung hồ sơ / Đã chấm đạt / Đã chấm không đạt; kiểm soát viên nhập ghi chú, ghi chú nối sang nhật ký xử lý của phòng Nghiệp vụ; phòng Nghiệp vụ có cột "đã xem"; hủy chấm đạt; lưu người và ngày duyệt.',
+   s:[['s-1-12159','Chưa xem'],['s-1-12434','Chờ bổ sung'],['s-1-12711','Đã chấm đạt'],['s-1-15753','Hủy chấm đạt']],
+   extra:'checklist 7 mục, máy tự kiểm, kiểm soát cấp 2.'},
+  {c:'H-05', n:'Tài liệu, biểu mẫu, nhật ký xử lý của chứng thư', src:['DIP web','DIP nâng cấp 2021 · mục 5'],
+   d:'Tab tài sản, tài liệu, biểu mẫu chứng thư; nhật ký xử lý giữa phòng Nghiệp vụ và phòng Kiểm soát.',
+   s:[['s-1-21907','Tài liệu'],['s-1-22080','Biểu mẫu'],['s-1-15569','Nhật ký xử lý']]},
+  {c:'H-06', n:'In chứng thư và theo dõi phát hành', src:['DIP web','DIP desktop · mục 42'],
+   d:'In chứng thư, báo cáo, mã QR; biểu mẫu in ra có mã số xác thực; theo dõi đã in → đã đóng dấu → đã bàn giao.',
+   s:[['s-1-22557','Xem trước chứng thư'],['s-1-22627','Cập nhật phát hành'],['s-22-116002','Đã phát hành'],['s-1-22687','Đã bàn giao']],
+   extra:'cờ "đã cập nhật CSDL giá"; khóa chứng thư sau phát hành.'},
+  {c:'H-07', n:'Báo cáo thẩm định tự động', src:['DIP web 2025'],
+   d:'Thư viện nội dung phân tích, đánh giá dùng chung; khi tạo báo cáo chọn các mục đưa vào, thêm mục mới và lưu lại để dùng chung.',
+   s:[['s-22-115394','Báo cáo kết quả']], miss:'Thư viện nội dung phân tích dùng chung.'},
+  {c:'H-08', n:'Ký số qua MISA eSign', src:['DIP web','DIP web 2025'],
+   d:'Liên kết tài khoản người dùng với tài khoản MISA eSign; ký số các file biểu mẫu xuất từ phần mềm; lưu file theo thời điểm xuất.',
+   s:[['s-19-55026','Tài khoản chữ ký số'],['s-19-52903','Ký số']],
+   extra:'2 chữ ký (TĐV và người ký thay mặt doanh nghiệp), đóng dấu số tổ chức, kiểm tra ủy quyền.',
+   st:'Danh sách tài khoản eSign trên DIP web đang trống. Value có đang ký số qua DIP không (câu 45)?'},
+  {c:'H-09', n:'Bàn giao hồ sơ chứng thư sang phòng Admin', src:['DIP nâng cấp 2021 · mục 3, 6, 7'],
+   d:'Chỉ chứng thư đã chấm đạt mới vào danh sách bàn giao; mỗi chứng thư 2 dòng (chứng thư, hồ sơ); Admin duyệt (đủ) hoặc không duyệt (cần chỉnh); nhắc bắt buộc bàn giao biên bản thanh lý và phụ lục danh mục; báo cáo tổng quát có cột bàn giao.',
+   s:[['s-1-23383','Danh sách bàn giao'],['s-1-23921','Bàn giao'],['s-1-23639','Admin duyệt'],['s-1-23957','Không duyệt']],
+   extra:'mã lưu trữ, vị trí kho, hạn lưu 10 năm, khóa hồ sơ điện tử.'},
+  {c:'H-10', n:'Tra cứu chứng thư bằng mã QR', src:['DIP web 2025'],
+   d:'In mã QR trên chứng thư; quét ra mã chứng thư, ngày chứng thư, kết quả, ngày hợp đồng, bước thực hiện, thời gian đã thực hiện.',
+   s:[['s-1-16279','Kết quả tra cứu']], miss:'Bước thực hiện và thời gian đã thực hiện.',
+   extra:'ẩn giá trị sau mã xác thực; trạng thái đã thay thế, chưa phát hành (câu 21).'},
+
+  /* I. Biểu mẫu */
+  {c:'I-01', n:'Thư viện biểu mẫu và in từ hồ sơ', src:['DIP desktop · mục 42, 43','DIP web'],
+   d:'3 thư viện mẫu: hợp đồng, tài sản, chứng thư; gắn mẫu vào hồ sơ; xem trước khi in, in, lưu bản in vào hồ sơ, lưu thành PDF, Word, RTF.',
+   s:[['s-1-16843','Danh sách mẫu'],['s-1-17053','Thêm mẫu'],['s-1-15464','Tab biểu mẫu'],['s-1-16342','Xem trước khi in']]},
+  {c:'I-02', n:'Trình thiết kế mẫu', src:['DIP web'],
+   d:'Soạn mẫu kiểu Word; 76 trường trộn; 13 hàm (đọc số thành chữ, làm tròn, định dạng ngày…); chèn mã QR; chuẩn hóa tên trường cũ; xem thử với dữ liệu.',
+   s:[['s-1-17801','Trình thiết kế']]},
+  {c:'I-03', n:'Bộ mẫu in đang dùng', src:['DIP web 2025','DIP desktop · mục 42','DIP web'],
+   d:'Hợp đồng (cá nhân, doanh nghiệp), phiếu yêu cầu thẩm định, biên bản giao việc, biên bản nghiệm thu và thanh lý, thông báo kết quả sơ bộ, phụ lục I bảng tính và bảng tính bổ trợ giá trị công trình, phụ lục II hình ảnh khảo sát, báo cáo thẩm định, chứng thư, phiếu thu thập thông tin tài sản, mã QR, phiếu thu, phiếu chi.',
+   s:[['s-1-16843','Danh sách mẫu']], miss:'Phụ lục I bảng tính, phiếu thu thập thông tin tài sản, phiếu thu chưa có trong danh sách demo. Value gửi bộ mẫu thật.'},
+
+  /* J. Kế toán */
+  {c:'J-01', n:'Công nợ phải thu khách hàng', src:['DIP desktop · mục 45'],
+   d:'Phải thu theo khách và hợp đồng, đã thu, còn nợ, tuổi nợ; ghi nhận thu tiền.',
+   s:[['s-19-42920','Phải thu']], st:'Vẽ theo hợp đồng DIP, chưa đối chiếu bản desktop. Cần buổi xem cùng kế toán.'},
+  {c:'J-02', n:'Công nợ phải trả hoa hồng', src:['DIP desktop · mục 46'],
+   d:'Hoa hồng phải trả cho nhân viên kinh doanh và đơn vị môi giới, thuế TNCN.',
+   s:[['s-19-44666','Phải trả hoa hồng']], st:'Vẽ theo hợp đồng DIP, chưa đối chiếu bản desktop. Cần buổi xem cùng kế toán.'},
+  {c:'J-03', n:'Tổng hợp công nợ', src:['DIP desktop · mục 47'],
+   d:'Tổng hợp phải thu, phải trả.',
+   s:[['s-19-38431','Tổng quan kế toán']], st:'Vẽ theo hợp đồng DIP, chưa đối chiếu bản desktop. Cần buổi xem cùng kế toán.'},
+  {c:'J-04', n:'Hoa hồng theo hợp đồng', src:['DIP desktop · mục 13, 18, 40'],
+   d:'Hoa hồng sale và hoa hồng môi giới của từng hợp đồng theo điều kiện ghi nhận (xem E-11).',
+   s:[['s-19-48021','Hoa hồng']], st:'Vẽ theo hợp đồng DIP, chưa đối chiếu bản desktop. Cần buổi xem cùng kế toán.'},
+  {c:'J-05', n:'Đề nghị thanh toán và duyệt', src:['DIP nâng cấp 2021 · mục 2, 12'],
+   d:'Lập đề nghị thanh toán, duyệt; màn duyệt có tổng cộng các cột tiền; mã đề nghị hiện trong lịch sử giao dịch của hợp đồng.',
+   s:[['s-19-49899','Danh sách'],['s-19-52089','Chờ duyệt'],['s-19-53268','Xác nhận duyệt'],['s-19-52466','Đã duyệt']], st:'Vẽ theo hợp đồng DIP, chưa đối chiếu bản desktop. Cần buổi xem cùng kế toán.'},
+  {c:'J-06', n:'Quỹ: thu chi, chi khác, in phiếu', src:['DIP desktop · mục 48, 49, 50'],
+   d:'Thu, chi theo giao dịch; chi khác; in phiếu thu, phiếu chi từ phần mềm.',
+   s:[['s-19-54032','Sổ quỹ'],['s-19-53311','Lập phiếu chi']], miss:'Màn lập phiếu thu.', st:'Vẽ theo hợp đồng DIP, chưa đối chiếu bản desktop. Cần buổi xem cùng kế toán.'},
+
+  /* K. Báo cáo */
+  {c:'K-01', n:'Báo cáo Cục quản lý giá (nay gửi Bộ Tài chính)', src:['DIP desktop · mục 58'],
+   d:'Báo cáo định kỳ cho cơ quan quản lý giá. DIP desktop làm năm 2020 theo mẫu cũ; V1 làm theo mẫu hiện hành (Phụ lục II, TT 38/2024).', st:'Value xác nhận làm theo mẫu hiện hành.',
+   s:[['s-1-20909','Phụ lục II']], extra:'Phụ lục III danh sách TĐV.'},
+  {c:'K-02', n:'Báo cáo doanh số', src:['DIP desktop · mục 59'],
+   d:'Doanh số theo nhân viên và theo đơn vị môi giới.',
+   s:[['s-19-55846','Báo cáo kế toán']]},
+  {c:'K-03', n:'Báo cáo hoa hồng', src:['DIP desktop · mục 60'],
+   d:'Hoa hồng sale và môi giới theo kỳ.',
+   s:[['s-19-55846','Báo cáo kế toán']], miss:'Báo cáo hoa hồng riêng (demo đang gộp trong báo cáo doanh số).'},
+  {c:'K-04', n:'Báo cáo thu – chi', src:['DIP desktop · mục 61'],
+   d:'Thu – chi theo tháng, quý, năm.',
+   s:[['s-19-55846','Báo cáo kế toán'],['s-19-38431','Thu – chi 6 tháng']]},
+
+  /* L. CSKH */
+  {c:'L-01', n:'Gửi email, SMS cho khách ngay trên giao diện', src:['DIP desktop · mục 35'],
+   d:'Gửi email hoặc SMS cho một khách từ hồ sơ khách.',
+   s:[], miss:'Chưa vẽ.', st:'Value còn dùng không? Có thể xem thống kê gửi 6 tháng gần đây trên DIP desktop.'},
+  {c:'L-02', n:'Danh sách nhận email', src:['DIP desktop · mục 51, 52'],
+   d:'Lập danh sách nhận mail từ dữ liệu khách; nhập danh sách email từ Excel.',
+   s:[], miss:'Chưa vẽ.', st:'Value còn dùng không?'},
+  {c:'L-03', n:'Mẫu SMS, email và chiến dịch gửi', src:['DIP desktop · mục 53, 54, 55'],
+   d:'Tạo mẫu SMS/mail, chọn mẫu gửi đi, tạo chiến dịch gửi.',
+   s:[], miss:'Chưa vẽ.', st:'Value còn dùng không?'},
+  {c:'L-04', n:'Thống kê gửi thành công, thất bại', src:['DIP desktop · mục 56'],
+   d:'Danh sách SMS/email gửi thành công và thất bại.',
+   s:[], miss:'Chưa vẽ.', st:'Value còn dùng không?'},
+  {c:'L-05', n:'Nhắc và tự gửi chúc mừng sinh nhật', src:['DIP desktop · mục 57','DIP nâng cấp 2021 · mục 10'],
+   d:'Tự nhắc ngày sinh nhật khách; tự gửi email/SMS chúc mừng.',
+   s:[], miss:'Chưa vẽ.', st:'Value còn dùng không?'}
+];
+
+/* Phần bổ sung trên demo: không đưa vào V1 */
+const EXCL = [
+  {n:'Trang chủ "Việc của tôi" theo vai trò, tùy chỉnh trang chủ', why:'DIP không có trang chủ. V1 vào thẳng danh sách hợp đồng.', s:[['s-1-87649','NV kinh doanh'],['s-1-88408','Chuyên viên'],['s-23-119413','TP Nghiệp vụ'],['s-1-90695','Tùy chỉnh']]},
+  {n:'SLA, tải việc theo người, cờ rủi ro', why:'Yêu cầu mới ở họp 16/12, DIP chưa có.', s:[['s-23-119413','Trang chủ TP Nghiệp vụ']]},
+  {n:'Cấu hình quy trình: bước, hạn xử lý, tình trạng', why:'DIP dùng tình trạng cố định.', s:[['s-1-89027','Quy trình'],['s-1-91306','Tình trạng chứng thư']]},
+  {n:'Tìm kiếm chung ở thanh trên', why:'DIP tìm trong từng danh sách.', s:[['s-19-35357','Tìm kiếm']]},
+  {n:'Hồ sơ cá nhân: liên kết chữ ký số, cài đặt thông báo', why:'Đổi mật khẩu vẫn có ở V1 (A-02).', s:[['s-19-39005','Hồ sơ cá nhân']]},
+  {n:'Danh mục thẩm định viên: điều kiện hành nghề, giờ cập nhật kiến thức, xung đột lợi ích', law:1, why:'DIP chỉ chọn TĐV từ danh sách nhân viên.', s:[['s-21-105965','Thẩm định viên'],['s-21-106417','Chi tiết']]},
+  {n:'Ủy quyền ký thay mặt doanh nghiệp', law:1, why:'Luật Giá 2023 Điều 55 (câu 1).', s:[['s-21-106869','Ủy quyền ký']]},
+  {n:'Biên bản khảo sát điện tử: ảnh có GPS, tọa độ, chữ ký người dẫn', why:'DIP chỉ đính file biên bản (F-02).', s:[['s-19-36677','Biên bản khảo sát']]},
+  {n:'Phản hồi của khách về sơ bộ, giữ các phiên bản sơ bộ', why:'Luồng PO đề xuất.', s:[['s-19-39972','Phản hồi sơ bộ']]},
+  {n:'Khóa bảng tính theo phiên bản; cảnh báo TSSS xa, cũ; tối thiểu 3 TSSS', why:'Quy tắc mới để kiểm soát chất lượng.', s:[['s-1-13275','Bảng tính'],['s-1-15772','Chọn TSSS']]},
+  {n:'Kiểm tra trước khi nộp kiểm soát (Lỗi, Cảnh báo, Ghi chú)', why:'Quy tắc mới.', s:[['s-22-117381','Kiểm tra']]},
+  {n:'Kiểm soát 2 cấp, checklist chấm 7 mục', why:'DIP chỉ có chấm đạt, không đạt kèm ghi chú (H-04).', s:[['s-1-15677','Chấm'],['s-23-121168','Đạt']]},
+  {n:'Ký 2 chữ ký, đóng dấu số tổ chức, kiểm tra ủy quyền khi ký', law:1, why:'DIP chỉ có liên kết MISA và ký file (H-08).', s:[['s-23-119773','Ký'],['s-19-53047','Đã ký đủ']]},
+  {n:'Hiệu lực chứng thư tối đa 6 tháng; số chứng thư cấp khi chấm Đạt', law:1, why:'TT 30/2024 (câu 3, 20).', s:[['s-1-11886','Chi tiết chứng thư']]},
+  {n:'Đính chính, thu hồi, thay thế chứng thư', why:'Luồng PO đề xuất (câu 7, 22).', s:[['s-23-120469','Đính chính'],['s-23-120698','Thu hồi'],['s-22-117682','Đã thay thế']]},
+  {n:'Tra cứu QR ẩn giá trị sau mã xác thực; trạng thái đã thay thế, chưa phát hành', why:'DIP hiện kết quả công khai (H-10).', s:[['s-23-122260','Đã thay thế'],['s-23-123455','Chưa phát hành']]},
+  {n:'Lưu trữ hồ sơ: mã lưu trữ, vị trí kho, hạn 10 năm, khóa hồ sơ điện tử', law:1, why:'TT 30/2024 (câu 4, 32).', s:[['s-1-23921','Bàn giao']]},
+  {n:'Bàn giao khi khách chưa thanh toán đủ, duyệt ngoại lệ', why:'Luồng PO đề xuất.', s:[['s-19-43575','Chọn lý do'],['s-19-45419','Duyệt ngoại lệ']]},
+  {n:'Luồng thanh lý hợp đồng có kiểm tra điều kiện', why:'DIP in biên bản thanh lý và đặt hợp đồng Hoàn thành (I-03, E-05).', s:[['s-19-48495','Thanh lý']]},
+  {n:'Theo dõi cập nhật CSDL quốc gia về giá', law:1, why:'NĐ 85/2024 (câu 8).', s:[['s-22-113666','CSDL giá']]},
+  {n:'Báo cáo quản trị tháng cho Ban giám đốc', why:'DIP chưa có.', s:[['s-22-113215','Báo cáo quản trị']]},
+  {n:'Phụ lục III danh sách thẩm định viên', law:1, why:'TT 38/2024 (câu 12).', s:[['s-1-19977','Phụ lục III']]},
+  {n:'Xuất hồ sơ cho đoàn kiểm tra', why:'DIP chưa có.', s:[['s-22-114117','Xuất hồ sơ']]},
+  {n:'App điện thoại (21 màn)', why:'DIP không có app; bản web dùng được trên điện thoại.', s:[['s-1-91136','Đăng nhập'],['s-1-91915','Việc của tôi'],['s-1-92988','Khảo sát']]},
+  {n:'Mã khách hàng nội bộ dạng KH000123', why:'DIP dùng số CCCD hoặc MST làm mã (câu 14).', s:[['s-1-18422','Thêm khách hàng']]},
+  {n:'Cơ sở giá trị, bên sử dụng kết quả, hiệu lực chứng thư ngay trên hợp đồng', why:'DIP nhập ở chứng thư (câu 25, 31).', s:[['s-1-8292','Thêm hợp đồng']]}
+];
+
+const FILTERS = [
+  {k:'all', t:'Tất cả', f:()=>true},
+  {k:'st', t:'Cần Value xác nhận', f:x=>!!x.st}
+];
+let cur = 'all', term = '';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const chips = s => s.length ? `<div class="chips">${s.map(([id,l])=>`<a class="chip" href="${DEMO}#${id}" target="_blank" rel="noopener" title="Mở màn này trên demo">${esc(l)}</a>`).join('')}</div>` : '';
+
+function kpis(){
+  const items = [
+    ['', F.length, 'tính năng V1'],
+    ['', F.filter(x=>x.st).length, 'cần Value xác nhận'],
+    ['', EXCL.length, 'phần bổ sung không làm ở V1']
+  ];
+  document.getElementById('kpis').innerHTML = items.map(([c,v,t])=>`<div class="kpi ${c}"><b>${v}</b><span>${t}</span></div>`).join('');
+}
+
+function seg(){
+  document.getElementById('seg').innerHTML = FILTERS.map(o=>
+    `<button type="button" data-k="${o.k}" class="${o.k===cur?'on':''}" aria-pressed="${o.k===cur}">${o.t} <b>${F.filter(o.f).length}</b></button>`).join('');
+}
+
+function row(x){
+  return `<tr>
+    <td class="code">${x.c}</td>
+    <td class="feat"><div class="name">${esc(x.n)}</div><div class="desc">${esc(x.d)}</div></td>
+    <td class="src">${x.src.map(s=>`<span>${esc(s)}</span>`).join('')}</td>
+    <td class="demo">${chips(x.s).replace('<div class="chips">','<div class="chips" style="margin-top:0">')}${x.extra?`<div class="extra"><b>Demo vẽ thêm (không làm V1):</b> ${esc(x.extra)}</div>`:''}</td>
+    <td class="note">${x.st?`<span class="tag st">Cần Value xác nhận</span><div>${esc(x.st)}</div>`:''}</td>
+  </tr>`;
+}
+
+function render(){
+  const f = FILTERS.find(o=>o.k===cur).f;
+  const t = norm(term.trim());
+  const match = x => f(x) && (!t || norm([x.c,x.n,x.d,x.src.join(' '),x.extra||'',x.st||''].join(' ')).includes(t));
+  let total = 0;
+  document.getElementById('list').innerHTML = GROUPS.map(g=>{
+    const all = F.filter(x=>x.c.startsWith(g.id+'-'));
+    const rows = all.filter(match);
+    total += rows.length;
+    if(!rows.length) return '';
+    const cnt = rows.length===all.length ? `${all.length} tính năng` : `${rows.length}/${all.length} tính năng`;
+    return `<section class="group">
+      <div class="ghead"><h3>${g.id}. ${esc(g.name)}</h3><span class="gcount">${cnt}</span></div>
+      <table>
+        <thead><tr><th>Mã</th><th>Tính năng (như DIP đang có)</th><th>Có trong DIP</th><th>Màn demo</th><th>Lưu ý</th></tr></thead>
+        <tbody>${rows.map(row).join('')}</tbody>
+      </table>
+    </section>`;
+  }).join('');
+  document.getElementById('empty').style.display = total ? 'none' : 'block';
+}
+
+function renderExcl(){
+  document.getElementById('excl').innerHTML = `<table>
+    <thead><tr><th>#</th><th>Phần bổ sung trên demo</th><th>Vì sao không vào V1</th><th>Xem trên demo</th></tr></thead>
+    <tbody>${EXCL.map((x,i)=>`<tr>
+      <td class="code">${i+1}</td>
+      <td class="feat"><div class="name">${esc(x.n)}</div>${x.law?'<span class="tag law">Pháp lý</span>':''}</td>
+      <td class="why">${esc(x.why)}</td>
+      <td class="demo">${chips(x.s)}</td>
+    </tr>`).join('')}</tbody></table>`;
+}
+
+function csv(){
+  const q = v => '"' + String(v??'').replace(/"/g,'""') + '"';
+  const lines = [['Mã','Nhóm','Tính năng','Mô tả (như DIP đang có)','Có trong DIP','Demo vẽ thêm (không làm V1)','Cần Value xác nhận','Màn demo'].map(q).join(',')];
+  F.forEach(x=>{
+    const g = GROUPS.find(g=>x.c.startsWith(g.id+'-'));
+    lines.push([x.c, g.name, x.n, x.d, x.src.join('; '), x.extra||'', x.st||'',
+      x.s.map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(','));
+  });
+  lines.push('');
+  lines.push(['','Bổ sung (không vào V1)','Phần bổ sung','Vì sao','Pháp lý','','','Màn demo'].map(q).join(','));
+  EXCL.forEach((x,i)=>lines.push([`X-${i+1}`,'Bổ sung',x.n,x.why,x.law?'Có':'','','',x.s.map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'VNG_Value_tinh_nang_V1.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+
+document.getElementById('seg').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  cur = b.dataset.k; seg(); render();
+});
+document.getElementById('q').addEventListener('input', e=>{ term = e.target.value; render(); });
+document.getElementById('csv').addEventListener('click', csv);
+document.getElementById('demo').href = DEMO + '#s-1-21780';
+
+kpis(); seg(); render(); renderExcl();
+</script>
+</body>
+</html>
