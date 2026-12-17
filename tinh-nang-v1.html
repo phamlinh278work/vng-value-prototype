@@ -93,12 +93,12 @@ th{font-size:12px;font-weight:600;color:var(--ink-2);text-align:left;padding:8px
 td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.code{font-size:12px;font-weight:600;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;width:58px}
-td.feat{min-width:360px}
+td.feat{min-width:280px}
 td.feat .name{font-weight:600;margin-bottom:2px}
 td.feat .desc{color:var(--ink-2);font-size:13px}
 td.src{font-size:12px;color:var(--ink-2);width:150px}
 td.src span{display:block;white-space:nowrap}
-td.demo{width:330px}
+td.demo{width:250px}
 td.demo .miss{margin-top:6px;font-size:12px;color:var(--warn)}
 td.demo .extra{margin-top:6px;font-size:12px;color:var(--ink-3)}
 td.demo .extra b{font-weight:600;color:var(--ink-2)}
@@ -121,7 +121,7 @@ td.note .tag{margin-bottom:4px}
 .btn.primary:hover{filter:brightness(1.06);border-color:var(--accent)}
 .progress{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .progress b{color:var(--ink)}
-td.fb{width:290px}
+td.fb{width:270px}
 td.fb .q{font-size:12px;color:var(--ink-2);margin:4px 0 8px}
 .fbopts{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
 .fbopt{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
@@ -147,7 +147,44 @@ tr.has-fb td.code::after{content:" ✓";font-weight:700}
 .foot{margin-top:18px;color:var(--ink-3);font-size:12px}
 .foot p{margin:0 0 4px}
 
-@media (max-width:1100px){ .cards{grid-template-columns:1fr} }
+
+/* Cấu trúc hệ thống */
+.arch{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px 18px;margin-bottom:18px}
+.arch h2{margin:0 0 4px;font-size:17px}
+.arch > p{margin:0 0 14px;color:var(--ink-2);max-width:980px}
+.lane{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.lane:first-of-type{border-top:0}
+.lane-t{font-size:12px;font-weight:600;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap;overflow-x:auto}
+.stack{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.blk{display:block;text-decoration:none;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:150px;max-width:210px;cursor:pointer}
+.blk:hover{border-color:var(--accent)}
+.blk b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--accent);color:#fff;font-size:12px;margin-right:6px}
+.blk span{font-weight:600;font-size:13px}
+.blk small{display:block;color:var(--ink-3);font-size:11.5px;margin-top:2px}
+.blk.main{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.blk.ghost{background:transparent;border-style:dashed}
+.arr{flex:1 0 120px;max-width:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 6px;font-size:11.5px;color:var(--ink-2);text-align:center;line-height:1.3}
+.arr i{font-style:normal;display:block;width:100%;position:relative;height:10px;margin-top:4px}
+.arr i::before{content:"";position:absolute;left:0;right:7px;top:4px;border-top:1.5px solid var(--ink-3)}
+.arr i::after{content:"";position:absolute;right:0;top:0;border-left:8px solid var(--ink-3);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.base{margin-top:6px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.base .blk{min-width:0;max-width:none;padding:5px 10px}
+.base .blk small{display:inline;margin:0 0 0 4px}
+.archnote{margin:12px 0 0;font-size:12.5px;color:var(--ink-2)}
+td.rel{width:230px;font-size:12px;color:var(--ink-2)}
+td.rel .rk{display:block;font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em;margin:0 0 2px}
+td.rel .rk + .ri{margin-top:0}
+td.rel .rg{margin-bottom:6px}
+td.rel .rg:last-child{margin-bottom:0}
+td.rel .ri{display:block;margin:1px 0}
+td.rel .rall{color:var(--ink);font-weight:500}
+.rc{font-weight:600;color:var(--accent-ink);text-decoration:none;font-variant-numeric:tabular-nums;margin-right:4px}
+.rc:hover{text-decoration:underline}
+.group,#list tr{scroll-margin-top:72px}
+tr.flash td{animation:flash 1.6s ease-out}
+@keyframes flash{from{background:var(--accent-soft)}to{background:transparent}}
+@media (max-width:1100px){ .cards{grid-template-columns:1fr} .lane{grid-template-columns:1fr} }
 @media (max-width:860px){
   .wrap{padding:18px 14px 48px}
   thead{display:none}
@@ -166,6 +203,12 @@ tr.has-fb td.code::after{content:" ✓";font-weight:700}
   .toolbar{position:static}
   .search{min-width:0;flex:1 1 100%;order:-1}
   .spacer{display:none}
+  .flow{flex-direction:column;align-items:stretch}
+  .stack{flex-direction:column}
+  .blk{max-width:none}
+  .arr{max-width:none;flex:0 0 auto;padding:4px 0;align-items:flex-start;text-align:left}
+  .arr i{display:none}
+  .arr::before{content:"↓ ";color:var(--ink-3)}
 }
 @media print{
   body{background:#fff;font-size:12px}
@@ -204,6 +247,7 @@ tr.has-fb td.code::after{content:" ✓";font-weight:700}
       <h3>Cách đọc</h3>
       <ul>
         <li><b>Cột "Màn demo":</b> bấm nút để mở đúng màn trên demo. Mọi tính năng DIP đều có màn trên demo.</li>
+        <li><b>Cột "Liên hệ":</b> tính năng lấy dữ liệu từ đâu, đưa sang đâu. Bấm mã để nhảy tới dòng đó.</li>
         <li><b>"Demo vẽ thêm":</b> phần trên màn đó là bổ sung, V1 không làm.</li>
         <li><span class="tag st">Cần Value xác nhận</span> DIP có nhưng đang lỗi, chưa rõ còn dùng không, hoặc cần Value cho số liệu thật.</li>
       </ul>
@@ -217,6 +261,43 @@ tr.has-fb td.code::after{content:" ✓";font-weight:700}
       </ul>
       <p style="margin-top:8px">Demo vẽ rộng hơn V1: danh sách cuối trang là phần bổ sung, <b>không làm ở V1</b>. <a href="https://phamlinh278work.github.io/vng-value-prototype/#s-19-33725" target="_blank" rel="noopener">Xem các luồng đề xuất ↗</a></p>
     </div>
+  </section>
+
+
+  <section class="arch" id="cau-truc" aria-labelledby="arch-h">
+    <h2 id="arch-h">Cấu trúc hệ thống</h2>
+    <p>V1 gồm 12 nhóm tính năng. Mũi tên là dữ liệu đi từ nhóm này sang nhóm kia; chi tiết từng tính năng nằm ở cột <b>"Liên hệ"</b> trong bảng. Bấm vào một nhóm để xuống bảng của nhóm đó.</p>
+    <div class="lane"><div class="lane-t">Nghiệp vụ chính</div>
+      <div class="flow">
+        <div class="stack"><a class="blk " href="#g-C" data-g="C"><b>C</b><span data-gname="C"></span><small data-cnt="C"></small></a><a class="blk " href="#g-D" data-g="D"><b>D</b><span data-gname="D"></span><small data-cnt="D"></small></a></div>
+        <div class="arr">khách, đối tác giới thiệu, tỷ lệ hoa hồng<i></i></div>
+        <div class="stack"><a class="blk main" href="#g-E" data-g="E"><b>E</b><span data-gname="E"></span><small data-cnt="E"></small></a><a class="blk " href="#g-F" data-g="F"><b>F</b><span data-gname="F"></span><small data-cnt="F"></small></a></div>
+        <div class="arr">tài sản cần định giá, chuyên viên được giao<i></i></div>
+        <div class="stack"><a class="blk main" href="#g-G" data-g="G"><b>G</b><span data-gname="G"></span><small data-cnt="G"></small></a></div>
+        <div class="arr">giá trị thẩm định, kết quả sơ bộ<i></i></div>
+        <div class="stack"><a class="blk main" href="#g-H" data-g="H"><b>H</b><span data-gname="H"></span><small data-cnt="H"></small></a></div>
+      </div>
+    </div>
+    <div class="lane"><div class="lane-t">Tiền và báo cáo</div>
+      <div class="flow">
+        <div class="stack"><a class="blk ghost" href="#g-E" data-g="E"><b>E</b><span data-gname="E"></span><small data-cnt="E"></small></a></div>
+        <div class="arr">giá trị hợp đồng, điều kiện hoa hồng<i></i></div>
+        <div class="stack"><a class="blk " href="#g-J" data-g="J"><b>J</b><span data-gname="J"></span><small data-cnt="J"></small></a></div>
+        <div class="arr">công nợ, hoa hồng, thu chi<i></i></div>
+        <div class="stack"><a class="blk " href="#g-K" data-g="K"><b>K</b><span data-gname="K"></span><small data-cnt="K"></small></a></div>
+        <div class="arr">chứng thư phát hành trong kỳ (báo cáo Bộ Tài chính)<i></i></div>
+        <div class="stack"><a class="blk ghost" href="#g-H" data-g="H"><b>H</b><span data-gname="H"></span><small data-cnt="H"></small></a></div>
+      </div>
+    </div>
+    <div class="lane"><div class="lane-t">Chăm sóc khách</div>
+      <div class="flow">
+        <div class="stack"><a class="blk ghost" href="#g-C" data-g="C"><b>C</b><span data-gname="C"></span><small data-cnt="C"></small></a></div>
+        <div class="arr">email, số điện thoại, ngày sinh<i></i></div>
+        <div class="stack"><a class="blk " href="#g-L" data-g="L"><b>L</b><span data-gname="L"></span><small data-cnt="L"></small></a></div>
+      </div>
+    </div>
+    <div class="base"><span>Dùng chung cho mọi phần:</span><a class="blk " href="#g-A" data-g="A"><b>A</b><span data-gname="A"></span><small data-cnt="A"></small></a><a class="blk " href="#g-B" data-g="B"><b>B</b><span data-gname="B"></span><small data-cnt="B"></small></a><a class="blk " href="#g-I" data-g="I"><b>I</b><span data-gname="I"></span><small data-cnt="I"></small></a></div>
+    <p class="archnote">Mối liên hệ do PO suy ra từ mô tả trong hợp đồng và bản DIP web. Chỗ nào sai hoặc thiếu, Value ghi vào cột "Phản hồi của Value" của dòng đó.</p>
   </section>
 
   <section class="fbbar" aria-label="Phản hồi">
@@ -260,6 +341,7 @@ tr.has-fb td.code::after{content:" ✓";font-weight:700}
   <footer class="foot">
     <p>Nguồn: hợp đồng DIP desktop 2020 và biên bản nghiệm thu 2021, phụ lục nâng cấp 2021, hợp đồng nâng cấp DIP web 2025, khảo sát DIP web ngày 11/11/2026, họp ngày 09/11/2026.</p>
     <p>Phần desktop (nhân viên, kế toán, chăm sóc khách hàng) mới đọc từ hợp đồng, chưa xem tận mắt. Đề nghị một buổi xem DIP desktop cùng kế toán để đối chiếu.</p>
+    <p>Mục "Cấu trúc hệ thống" và cột "Liên hệ" là bản PO dựng từ mô tả nghiệp vụ, không phải thiết kế kỹ thuật; đối tác phát triển sẽ làm phần kỹ thuật.</p>
     <p>PO lập ngày 17/12/2026.</p>
   </footer>
 </div>
@@ -291,10 +373,10 @@ const F = [
    s:[['s-1-21780','Đăng nhập'],['s-1-21840','Chọn đơn vị'],['s-19-41635','Menu tài khoản']]},
   {c:'A-02', n:'Tài khoản người dùng', src:['DIP desktop · mục 2, 4, 6'],
    d:'Cấp tài khoản, mở hoặc khóa tài khoản, đổi mật khẩu, đặt lại mật khẩu.',
-   s:[['s-19-58025','Người dùng'],['s-19-40894','Đổi mật khẩu'],['s-79-51084','Đặt lại mật khẩu']], miss:'Admin đặt lại mật khẩu cho người khác.'},
+   s:[['s-19-58025','Người dùng'],['s-19-40894','Đổi mật khẩu'],['s-79-51084','Đặt lại mật khẩu']], miss:'Admin đặt lại mật khẩu cho người khác.', st:'Bản DIP web không có màn quản lý tài khoản; tính năng lấy từ hợp đồng DIP desktop. Hiện ai cấp, khóa tài khoản cho nhân viên, và làm ở đâu (DIP desktop hay nhờ DIP)?'},
   {c:'A-03', n:'Phân quyền theo nhóm và theo từng nhân viên', src:['DIP desktop · mục 3, 5, 11'],
    d:'Phân quyền chi tiết tới từng nhóm người dùng và từng nhân viên; bảo mật đến từng người dùng.',
-   s:[['s-19-58025','Ma trận phân quyền'],['s-79-56998','Quyền riêng từng nhân viên']], miss:'Phân quyền riêng cho từng nhân viên (demo mới có theo vai trò).', st:'Ma trận quyền trên demo là ví dụ. Value cho quyền thật của từng vai trò (câu 39).'},
+   s:[['s-19-58025','Ma trận phân quyền'],['s-79-56998','Quyền riêng từng nhân viên']], miss:'Phân quyền riêng cho từng nhân viên (demo mới có theo vai trò).', st:'Bản DIP web không có màn phân quyền; lấy từ hợp đồng DIP desktop. Ma trận quyền trên demo là ví dụ: Value cho quyền thật của từng vai trò (câu 39).'},
   {c:'A-04', n:'Danh mục hệ thống tự thiết lập', src:['DIP desktop · mục 1, 27, 28','DIP web'],
    d:'Các danh mục dùng trong form: mục đích thẩm định, phương pháp thẩm định, căn cứ pháp lý, cơ sở giá trị, loại hình tài sản, loại tài sản, nguồn vốn, nhóm đối tác, xưng hô, đơn vị hành chính.',
    s:[['s-79-48033','Danh mục'],['s-79-50893','Thêm giá trị']], miss:'Chưa có màn quản lý danh mục.'},
@@ -311,10 +393,10 @@ const F = [
   /* B. Nhân viên */
   {c:'B-01', n:'Thông tin nhân viên theo phòng ban, nhóm', src:['DIP desktop · mục 7, 8'],
    d:'Quản lý chi tiết thông tin người dùng; nhân viên chia theo phòng ban và nhóm.',
-   s:[['s-19-59264','Nhân viên']]},
+   s:[['s-19-59264','Nhân viên']], st:'Bản DIP web không có màn nhân viên; lấy từ hợp đồng DIP desktop. Value đang quản lý danh sách nhân viên, phòng ban ở đâu?'},
   {c:'B-02', n:'Nhiệm vụ, lịch làm việc và nhắc lịch của nhân viên', src:['DIP desktop · mục 9, 10'],
    d:'Giao nhiệm vụ, lịch làm việc của nhân viên; tự nhắc lịch làm việc.',
-   s:[['s-19-59264','Cột lịch làm việc'],['s-79-52463','Lịch làm việc'],['s-79-51716','Giao nhiệm vụ']], miss:'Màn nhiệm vụ và nhắc lịch làm việc.'},
+   s:[['s-19-59264','Cột lịch làm việc'],['s-79-52463','Lịch làm việc'],['s-79-51716','Giao nhiệm vụ']], miss:'Màn nhiệm vụ và nhắc lịch làm việc.', st:'Bản DIP web không có màn lịch làm việc; lấy từ hợp đồng DIP desktop. Value còn giao nhiệm vụ, xem lịch làm việc trên DIP không?'},
   {c:'B-03', n:'Chuyển quyền quản lý khách hàng và giao dịch', src:['DIP desktop · mục 12, 34'],
    d:'Chuyển khách hàng, giao dịch từ nhân viên này sang nhân viên khác; theo dõi lịch sử chuyển quyền theo phòng ban, nhân viên.',
    s:[['s-79-48841','Lịch sử chuyển quyền'],['s-79-50351','Chuyển quyền chăm sóc']], miss:'Chưa có màn chuyển quyền và lịch sử chuyển quyền.'},
@@ -586,6 +668,120 @@ const EXCL = [
 ];
 
 /* Phản hồi: lưu trên trình duyệt (localStorage) */
+
+/* Liên hệ giữa các tính năng: [từ, sang, dữ liệu đi qua]. Cột "Liên hệ" sinh từ danh sách này, nên hai chiều luôn khớp. */
+const LINKS = [
+  ['B-01','A-02','nhân viên được cấp tài khoản'],
+  ['A-02','A-03','tài khoản được gán quyền'],
+  ['B-01','A-03','phòng ban, nhóm để phân quyền'],
+  ['A-02','H-08','tài khoản gắn với tài khoản ký số'],
+  ['A-04','C-01','xưng hô, đơn vị hành chính'],
+  ['A-04','D-01','nhóm đối tác'],
+  ['A-04','E-02','mục đích, nguồn vốn, loại hình tài sản'],
+  ['A-04','G-01','loại tài sản'],
+  ['A-04','H-02','căn cứ pháp lý, cơ sở giá trị'],
+  ['E-04','A-05','báo hợp đồng được duyệt'],
+  ['E-06','A-05','báo việc được giao'],
+  ['H-04','A-05','báo kết quả chấm'],
+  ['F-01','A-05','nhắc lịch hẹn'],
+  ['B-02','A-05','nhắc lịch làm việc'],
+  ['H-09','A-05','nhắc bàn giao hồ sơ'],
+  ['B-01','E-02','nhân viên kinh doanh'],
+  ['B-01','E-06','chuyên viên được phân công'],
+  ['B-01','C-04','nhân viên chăm sóc'],
+  ['B-01','B-04','phòng ban, nhân viên hưởng hoa hồng'],
+  ['B-01','K-02','doanh số theo nhân viên'],
+  ['B-03','C-04','đổi nhân viên chăm sóc'],
+  ['B-03','E-01','đổi nhân viên phụ trách giao dịch'],
+  ['B-04','J-04','bậc hoa hồng nhân viên'],
+  ['C-06','C-01','khách nhập hàng loạt'],
+  ['C-07','C-01','chặn khách trùng khi thêm'],
+  ['C-01','E-02','khách khi lập hợp đồng'],
+  ['E-01','C-02','hợp đồng của khách'],
+  ['G-01','C-02','tài sản đã thẩm định của khách'],
+  ['F-02','C-03','biên bản khảo sát'],
+  ['J-06','C-03','phiếu thu, phiếu chi'],
+  ['D-01','C-04','đối tác giới thiệu khách'],
+  ['D-01','C-05','nguồn đến của khách'],
+  ['C-01','L-01','email, số điện thoại'],
+  ['C-01','L-02','khách nhận email'],
+  ['C-05','L-02','lọc khách theo phân loại'],
+  ['C-01','L-05','ngày sinh'],
+  ['D-06','D-01','đối tác nhập hàng loạt'],
+  ['D-01','E-02','đối tác giới thiệu'],
+  ['D-02','E-02','phòng ban của đối tác'],
+  ['D-03','E-03','tỷ lệ hoa hồng đối tác'],
+  ['D-03','J-04','tỷ lệ hoa hồng môi giới'],
+  ['C-04','D-05','khách do đối tác giới thiệu'],
+  ['D-01','K-02','doanh số theo đơn vị môi giới'],
+  ['E-02','G-01','tài sản cần thẩm định'],
+  ['E-03','J-01','số tiền phải thu'],
+  ['E-03','J-04','doanh thu tính hoa hồng'],
+  ['E-03','K-02','doanh số'],
+  ['E-04','E-06','duyệt xong mới giao việc'],
+  ['E-04','I-01','duyệt rồi mới được in'],
+  ['E-04','K-02','hủy hợp đồng ghi doanh số tháng hủy'],
+  ['E-06','G-01','chuyên viên định giá tài sản'],
+  ['E-06','H-02','người thẩm định trên chứng thư'],
+  ['E-11','J-04','điều kiện ghi nhận hoa hồng'],
+  ['G-01','E-12','nội dung tài sản để so trùng'],
+  ['G-04','E-13','tài sản đã định giá'],
+  ['E-13','H-01','chứng thư mới'],
+  ['H-01','E-09','chứng thư của hợp đồng'],
+  ['J-05','E-09','mã đề nghị thanh toán'],
+  ['J-01','E-10','số tiền đã thu'],
+  ['E-01','F-01','số hợp đồng của lịch hẹn'],
+  ['E-09','H-10','bước thực hiện, thời gian đã làm'],
+  ['G-01','G-09','tài sản ghim lên bản đồ'],
+  ['G-06','G-09','tài sản so sánh ghim lên bản đồ'],
+  ['G-10','G-01','gợi ý khi nhập tài sản'],
+  ['G-06','G-03','tài sản so sánh trong kho'],
+  ['G-03','G-04','tài sản so sánh đưa vào bảng tính'],
+  ['G-01','G-04','tài sản thẩm định'],
+  ['G-02','G-04','hạng mục cần định giá'],
+  ['G-07','G-04','mẫu định giá'],
+  ['G-08','G-07','yếu tố so sánh trong dòng mẫu'],
+  ['G-08','G-04','yếu tố điều chỉnh'],
+  ['G-07','G-05','mẫu sơ bộ'],
+  ['G-04','G-05','giá trị sơ bộ'],
+  ['G-04','H-07','số liệu cho báo cáo thẩm định'],
+  ['G-04','H-02','giá trị thẩm định'],
+  ['H-03','H-04','chứng thư chuyển kiểm soát'],
+  ['H-04','H-05','ghi chú vào nhật ký xử lý'],
+  ['H-04','H-09','chứng thư chấm đạt'],
+  ['H-06','H-09','đã in, đã đóng dấu'],
+  ['H-06','H-10','mã QR'],
+  ['H-01','K-01','chứng thư phát hành trong kỳ'],
+  ['I-02','I-03','mẫu soạn bằng trình thiết kế'],
+  ['I-03','I-01','mẫu gắn vào hồ sơ'],
+  ['I-01','H-05','biểu mẫu chứng thư'],
+  ['I-01','H-06','bản in theo mẫu'],
+  ['I-01','H-08','file biểu mẫu để ký số'],
+  ['J-01','J-06','tiền thu ra phiếu thu'],
+  ['J-01','J-03','phải thu'],
+  ['J-04','J-02','hoa hồng phải trả'],
+  ['J-02','J-03','phải trả'],
+  ['J-02','J-05','hoa hồng cần thanh toán'],
+  ['J-05','J-06','khoản chi đã duyệt'],
+  ['J-04','K-03','hoa hồng theo kỳ'],
+  ['J-06','K-04','thu chi'],
+  ['L-02','L-03','danh sách nhận của chiến dịch'],
+  ['L-03','L-04','kết quả gửi'],
+  ['L-03','L-05','mẫu chúc mừng']
+];
+/* Dòng dùng chung cho mọi phần, hoặc chỉ nằm trong một hồ sơ */
+const REL_NOTE = {
+  'A-01':'Dùng cho mọi phần: dữ liệu lọc theo đơn vị và năm làm việc.',
+  'A-03':'Dùng cho mọi màn: ai được xem, thêm, sửa, duyệt.',
+  'A-06':'Dùng cho mọi danh sách.',
+  'A-07':'Chưa rõ, chờ Value trả lời.',
+  'D-04':'Nằm trong hồ sơ đối tác.',
+  'E-05':'Nằm trong hồ sơ hợp đồng.',
+  'E-07':'Nằm trong hồ sơ hợp đồng.',
+  'E-08':'Nằm trong hồ sơ hợp đồng.',
+  'E-14':'Chưa rõ, chờ Value trả lời.'
+};
+
 const KEY = 'vng-value-v1-phan-hoi';
 let fb; try { fb = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { fb = {}; }
 fb.rows = fb.rows || {}; fb.excl = fb.excl || {}; fb.extra = fb.extra || []; fb.general = fb.general || ''; fb.who = fb.who || '';
@@ -607,6 +803,23 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const chips = s => s.length ? `<div class="chips">${s.map(([id,l])=>`<a class="chip" href="${DEMO}#${id}" target="_blank" rel="noopener" title="Mở màn này trên demo">${esc(l)}</a>`).join('')}</div>` : '';
 
+
+const FNAME = Object.fromEntries(F.map(x=>[x.c, x.n]));
+const relIn = c => LINKS.filter(l=>l[1]===c);
+const relOut = c => LINKS.filter(l=>l[0]===c);
+const relText = c => {
+  const a = relIn(c).map(l=>`${l[0]} (${l[2]})`), b = relOut(c).map(l=>`${l[1]} (${l[2]})`);
+  return [REL_NOTE[c]||'', a.length?'Lấy từ: '+a.join('; '):'', b.length?'Đưa sang: '+b.join('; '):''].filter(Boolean).join(' | ');
+};
+function rel(c){
+  const item = (code, lab) => `<span class="ri"><a class="rc" href="#r-${code}" data-go="${code}" title="${esc(code+' '+(FNAME[code]||''))}">${code}</a>${esc(lab)}</span>`;
+  const a = relIn(c), b = relOut(c);
+  let h = REL_NOTE[c] ? `<div class="rg rall">${esc(REL_NOTE[c])}</div>` : '';
+  if(a.length) h += `<div class="rg"><span class="rk">Lấy từ</span>${a.map(l=>item(l[0], l[2])).join('')}</div>`;
+  if(b.length) h += `<div class="rg"><span class="rk">Đưa sang</span>${b.map(l=>item(l[1], l[2])).join('')}</div>`;
+  return h || '—';
+}
+
 function kpis(){
   const items = [
     ['', F.length, 'tính năng V1'],
@@ -627,10 +840,11 @@ function fbCtl(c, ph){
 }
 
 function row(x){
-  return `<tr data-code="${x.c}" class="${hasFb(x.c)?'has-fb':''}">
+  return `<tr data-code="${x.c}" id="r-${x.c}" class="${hasFb(x.c)?'has-fb':''}">
     <td class="code">${x.c}</td>
     <td class="feat"><div class="name">${esc(x.n)}</div><div class="desc">${esc(x.d)}</div></td>
     <td class="src">${x.src.map(s=>`<span>${esc(s)}</span>`).join('')}</td>
+    <td class="rel">${rel(x.c)}</td>
     <td class="demo">${chips(x.s).replace('<div class="chips">','<div class="chips" style="margin-top:0">')}${x.extra?`<div class="extra"><b>Demo vẽ thêm (không làm V1):</b> ${esc(x.extra)}</div>`:''}</td>
     <td class="fb">${x.st?`<span class="tag st">Cần Value xác nhận</span><div class="q">${esc(x.st)}</div>`:''}${fbCtl(x.c, x.st?'Trả lời câu hỏi…':'Ghi chú (nếu có)…')}</td>
   </tr>`;
@@ -639,7 +853,7 @@ function row(x){
 function render(){
   const f = FILTERS.find(o=>o.k===cur).f;
   const t = norm(term.trim());
-  const match = x => f(x) && (!t || norm([x.c,x.n,x.d,x.src.join(' '),x.extra||'',x.st||''].join(' ')).includes(t));
+  const match = x => f(x) && (!t || norm([x.c,x.n,x.d,x.src.join(' '),x.extra||'',x.st||'',relIn(x.c).map(l=>l[0]).join(' '),relOut(x.c).map(l=>l[1]).join(' ')].join(' ')).includes(t));
   let total = 0;
   document.getElementById('list').innerHTML = GROUPS.map(g=>{
     const all = F.filter(x=>x.c.startsWith(g.id+'-'));
@@ -647,10 +861,10 @@ function render(){
     total += rows.length;
     if(!rows.length) return '';
     const cnt = rows.length===all.length ? `${all.length} tính năng` : `${rows.length}/${all.length} tính năng`;
-    return `<section class="group">
+    return `<section class="group" id="g-${g.id}">
       <div class="ghead"><h3>${g.id}. ${esc(g.name)}</h3><span class="gcount">${cnt}</span></div>
       <table>
-        <thead><tr><th>Mã</th><th>Tính năng (như DIP đang có)</th><th>Có trong DIP</th><th>Màn demo</th><th>Phản hồi của Value</th></tr></thead>
+        <thead><tr><th>Mã</th><th>Tính năng (như DIP đang có)</th><th>Có trong DIP</th><th>Liên hệ với thành phần khác</th><th>Màn demo</th><th>Phản hồi của Value</th></tr></thead>
         <tbody>${rows.map(row).join('')}</tbody>
       </table>
     </section>`;
@@ -695,10 +909,10 @@ function csv(){
   L.push([q('Người góp ý'), q(fb.who)].join(','));
   L.push([q('Thời điểm tải'), q(new Date().toLocaleString('vi-VN'))].join(','));
   L.push('');
-  L.push(['Mã','Nhóm','Tính năng','Có trong DIP','Câu hỏi cho Value','Đánh giá','Ghi chú / trả lời','Màn demo'].map(q).join(','));
+  L.push(['Mã','Nhóm','Tính năng','Có trong DIP','Liên hệ với thành phần khác','Câu hỏi cho Value','Đánh giá','Ghi chú / trả lời','Màn demo'].map(q).join(','));
   F.forEach(x=>{
     const g = GROUPS.find(g=>x.c.startsWith(g.id+'-')); const r = fb.rows[x.c] || {};
-    L.push([x.c, g.name, x.n, x.src.join('; '), x.st||'', OPT_T[r.v]||'', r.t||'', x.s.map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(','));
+    L.push([x.c, g.name, x.n, x.src.join('; '), relText(x.c), x.st||'', OPT_T[r.v]||'', r.t||'', x.s.map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(','));
   });
   L.push('');
   L.push(['Tính năng còn thiếu','Mô tả','Có ở'].map(q).join(','));
@@ -773,6 +987,25 @@ const gen = document.getElementById('general'); gen.value = fb.general;
 gen.addEventListener('input', ()=>{ fb.general = gen.value; save(); });
 const who = document.getElementById('who'); who.value = fb.who;
 who.addEventListener('input', ()=>{ fb.who = who.value; save(); });
+
+function showAll(){ if(cur!=='all' || term){ cur='all'; term=''; document.getElementById('q').value=''; seg(); render(); } }
+function goRow(c){
+  if(!document.getElementById('r-'+c)) showAll();
+  const tr = document.getElementById('r-'+c); if(!tr) return;
+  tr.scrollIntoView({behavior:'smooth', block:'center'});
+  tr.classList.remove('flash'); void tr.offsetWidth; tr.classList.add('flash');
+}
+document.getElementById('list').addEventListener('click', e=>{
+  const a = e.target.closest('a.rc'); if(!a) return;
+  e.preventDefault(); goRow(a.dataset.go);
+});
+document.getElementById('cau-truc').addEventListener('click', e=>{
+  const a = e.target.closest('a.blk'); if(!a) return;
+  e.preventDefault(); showAll();
+  const s = document.getElementById('g-'+a.dataset.g); if(s) s.scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.querySelectorAll('[data-gname]').forEach(el=>{ const g = GROUPS.find(g=>g.id===el.dataset.gname); el.textContent = g ? g.name : ''; });
+document.querySelectorAll('[data-cnt]').forEach(el=>{ el.textContent = F.filter(x=>x.c.startsWith(el.dataset.cnt+'-')).length + ' tính năng'; });
 document.getElementById('demo').href = DEMO + '#s-1-21780';
 
 kpis(); seg(); render(); renderExcl(); renderX(); progress();
