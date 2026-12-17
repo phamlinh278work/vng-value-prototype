@@ -93,12 +93,14 @@ th{font-size:12px;font-weight:600;color:var(--ink-2);text-align:left;padding:8px
 td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
 tr:last-child td{border-bottom:0}
 td.code{font-size:12px;font-weight:600;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;width:58px}
-td.feat{min-width:280px}
+td.feat{min-width:360px}
+body.show-arch td.feat{min-width:280px}
 td.feat .name{font-weight:600;margin-bottom:2px}
 td.feat .desc{color:var(--ink-2);font-size:13px}
 td.src{font-size:12px;color:var(--ink-2);width:150px}
 td.src span{display:block;white-space:nowrap}
-td.demo{width:250px}
+td.demo{width:330px}
+body.show-arch td.demo{width:250px}
 td.demo .miss{margin-top:6px;font-size:12px;color:var(--warn)}
 td.demo .extra{margin-top:6px;font-size:12px;color:var(--ink-3)}
 td.demo .extra b{font-weight:600;color:var(--ink-2)}
@@ -121,7 +123,8 @@ td.note .tag{margin-bottom:4px}
 .btn.primary:hover{filter:brightness(1.06);border-color:var(--accent)}
 .progress{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .progress b{color:var(--ink)}
-td.fb{width:270px}
+td.fb{width:290px}
+body.show-arch td.fb{width:270px}
 td.fb .q{font-size:12px;color:var(--ink-2);margin:4px 0 8px}
 .fbopts{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
 .fbopt{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
@@ -182,6 +185,8 @@ td.rel .rall{color:var(--ink);font-weight:500}
 .rc{font-weight:600;color:var(--accent-ink);text-decoration:none;font-variant-numeric:tabular-nums;margin-right:4px}
 .rc:hover{text-decoration:underline}
 .group,#list tr{scroll-margin-top:72px}
+body:not(.show-arch) .archonly{display:none !important}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 tr.flash td{animation:flash 1.6s ease-out}
 @keyframes flash{from{background:var(--accent-soft)}to{background:transparent}}
 @media (max-width:1100px){ .cards{grid-template-columns:1fr} .lane{grid-template-columns:1fr} }
@@ -247,7 +252,7 @@ tr.flash td{animation:flash 1.6s ease-out}
       <h3>Cách đọc</h3>
       <ul>
         <li><b>Cột "Màn demo":</b> bấm nút để mở đúng màn trên demo. Mọi tính năng DIP đều có màn trên demo.</li>
-        <li><b>Cột "Liên hệ":</b> tính năng lấy dữ liệu từ đâu, đưa sang đâu. Bấm mã để nhảy tới dòng đó.</li>
+        <li class="archonly"><b>Cột "Liên hệ":</b> tính năng lấy dữ liệu từ đâu, đưa sang đâu. Bấm mã để nhảy tới dòng đó.</li>
         <li><b>"Demo vẽ thêm":</b> phần trên màn đó là bổ sung, V1 không làm.</li>
         <li><span class="tag st">Cần Value xác nhận</span> DIP có nhưng đang lỗi, chưa rõ còn dùng không, hoặc cần Value cho số liệu thật.</li>
       </ul>
@@ -264,7 +269,7 @@ tr.flash td{animation:flash 1.6s ease-out}
   </section>
 
 
-  <section class="arch" id="cau-truc" aria-labelledby="arch-h">
+  <section class="arch archonly" id="cau-truc" aria-labelledby="arch-h">
     <h2 id="arch-h">Cấu trúc hệ thống</h2>
     <p>V1 gồm 12 nhóm tính năng. Mũi tên là dữ liệu đi từ nhóm này sang nhóm kia; chi tiết từng tính năng nằm ở cột <b>"Liên hệ"</b> trong bảng. Bấm vào một nhóm để xuống bảng của nhóm đó.</p>
     <div class="lane"><div class="lane-t">Nghiệp vụ chính</div>
@@ -313,6 +318,7 @@ tr.flash td{animation:flash 1.6s ease-out}
     <span class="progress" id="progress" aria-live="polite"></span>
     <button class="btn" id="copy" type="button">Sao chép</button>
     <button class="btn primary" id="csv" type="button">Tải phản hồi</button>
+    <button class="btn" id="arch-toggle" type="button" aria-pressed="false" title="Sơ đồ các nhóm tính năng và cột liên hệ giữa các tính năng">Cấu trúc hệ thống</button>
     <button class="btn" type="button" onclick="window.print()">In</button>
     <a class="btn" id="demo" target="_blank" rel="noopener">Mở demo ↗</a>
   </div>
@@ -341,7 +347,7 @@ tr.flash td{animation:flash 1.6s ease-out}
   <footer class="foot">
     <p>Nguồn: hợp đồng DIP desktop 2020 và biên bản nghiệm thu 2021, phụ lục nâng cấp 2021, hợp đồng nâng cấp DIP web 2025, khảo sát DIP web ngày 11/11/2026, họp ngày 09/11/2026.</p>
     <p>Phần desktop (nhân viên, kế toán, chăm sóc khách hàng) mới đọc từ hợp đồng, chưa xem tận mắt. Đề nghị một buổi xem DIP desktop cùng kế toán để đối chiếu.</p>
-    <p>Mục "Cấu trúc hệ thống" và cột "Liên hệ" là bản PO dựng từ mô tả nghiệp vụ, không phải thiết kế kỹ thuật; đối tác phát triển sẽ làm phần kỹ thuật.</p>
+    <p class="archonly">Mục "Cấu trúc hệ thống" và cột "Liên hệ" là bản PO dựng từ mô tả nghiệp vụ, không phải thiết kế kỹ thuật; đối tác phát triển sẽ làm phần kỹ thuật.</p>
     <p>PO lập ngày 17/12/2026.</p>
   </footer>
 </div>
@@ -844,7 +850,7 @@ function row(x){
     <td class="code">${x.c}</td>
     <td class="feat"><div class="name">${esc(x.n)}</div><div class="desc">${esc(x.d)}</div></td>
     <td class="src">${x.src.map(s=>`<span>${esc(s)}</span>`).join('')}</td>
-    <td class="rel">${rel(x.c)}</td>
+    <td class="rel archonly">${rel(x.c)}</td>
     <td class="demo">${chips(x.s).replace('<div class="chips">','<div class="chips" style="margin-top:0">')}${x.extra?`<div class="extra"><b>Demo vẽ thêm (không làm V1):</b> ${esc(x.extra)}</div>`:''}</td>
     <td class="fb">${x.st?`<span class="tag st">Cần Value xác nhận</span><div class="q">${esc(x.st)}</div>`:''}${fbCtl(x.c, x.st?'Trả lời câu hỏi…':'Ghi chú (nếu có)…')}</td>
   </tr>`;
@@ -853,7 +859,7 @@ function row(x){
 function render(){
   const f = FILTERS.find(o=>o.k===cur).f;
   const t = norm(term.trim());
-  const match = x => f(x) && (!t || norm([x.c,x.n,x.d,x.src.join(' '),x.extra||'',x.st||'',relIn(x.c).map(l=>l[0]).join(' '),relOut(x.c).map(l=>l[1]).join(' ')].join(' ')).includes(t));
+  const match = x => f(x) && (!t || norm([x.c,x.n,x.d,x.src.join(' '),x.extra||'',x.st||'',archOn()?relIn(x.c).map(l=>l[0]).join(' '):'',archOn()?relOut(x.c).map(l=>l[1]).join(' '):''].join(' ')).includes(t));
   let total = 0;
   document.getElementById('list').innerHTML = GROUPS.map(g=>{
     const all = F.filter(x=>x.c.startsWith(g.id+'-'));
@@ -864,7 +870,7 @@ function render(){
     return `<section class="group" id="g-${g.id}">
       <div class="ghead"><h3>${g.id}. ${esc(g.name)}</h3><span class="gcount">${cnt}</span></div>
       <table>
-        <thead><tr><th>Mã</th><th>Tính năng (như DIP đang có)</th><th>Có trong DIP</th><th>Liên hệ với thành phần khác</th><th>Màn demo</th><th>Phản hồi của Value</th></tr></thead>
+        <thead><tr><th>Mã</th><th>Tính năng (như DIP đang có)</th><th>Có trong DIP</th><th class="archonly">Liên hệ với thành phần khác</th><th>Màn demo</th><th>Phản hồi của Value</th></tr></thead>
         <tbody>${rows.map(row).join('')}</tbody>
       </table>
     </section>`;
@@ -909,10 +915,10 @@ function csv(){
   L.push([q('Người góp ý'), q(fb.who)].join(','));
   L.push([q('Thời điểm tải'), q(new Date().toLocaleString('vi-VN'))].join(','));
   L.push('');
-  L.push(['Mã','Nhóm','Tính năng','Có trong DIP','Liên hệ với thành phần khác','Câu hỏi cho Value','Đánh giá','Ghi chú / trả lời','Màn demo'].map(q).join(','));
+  L.push(['Mã','Nhóm','Tính năng','Có trong DIP',...(archOn()?['Liên hệ với thành phần khác']:[]),'Câu hỏi cho Value','Đánh giá','Ghi chú / trả lời','Màn demo'].map(q).join(','));
   F.forEach(x=>{
     const g = GROUPS.find(g=>x.c.startsWith(g.id+'-')); const r = fb.rows[x.c] || {};
-    L.push([x.c, g.name, x.n, x.src.join('; '), relText(x.c), x.st||'', OPT_T[r.v]||'', r.t||'', x.s.map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(','));
+    L.push([x.c, g.name, x.n, x.src.join('; '), ...(archOn()?[relText(x.c)]:[]), x.st||'', OPT_T[r.v]||'', r.t||'', x.s.map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(','));
   });
   L.push('');
   L.push(['Tính năng còn thiếu','Mô tả','Có ở'].map(q).join(','));
@@ -1007,6 +1013,24 @@ document.getElementById('cau-truc').addEventListener('click', e=>{
 document.querySelectorAll('[data-gname]').forEach(el=>{ const g = GROUPS.find(g=>g.id===el.dataset.gname); el.textContent = g ? g.name : ''; });
 document.querySelectorAll('[data-cnt]').forEach(el=>{ el.textContent = F.filter(x=>x.c.startsWith(el.dataset.cnt+'-')).length + ' tính năng'; });
 document.getElementById('demo').href = DEMO + '#s-1-21780';
+
+
+const ARCH_KEY = 'vng-value-v1-cautruc';
+const archOn = () => document.body.classList.contains('show-arch');
+function setArch(on, keep){
+  document.body.classList.toggle('show-arch', on);
+  const b = document.getElementById('arch-toggle'); b.setAttribute('aria-pressed', on);
+  if(keep){ try { localStorage.setItem(ARCH_KEY, on ? '1' : '0'); } catch(e) {} }
+}
+{
+  const p = new URLSearchParams(location.search).get('cautruc');
+  let saved = null; try { saved = localStorage.getItem(ARCH_KEY); } catch(e) {}
+  setArch(p != null ? p === '1' : saved === '1', p != null);
+}
+document.getElementById('arch-toggle').addEventListener('click', ()=>{
+  setArch(!archOn(), true); render();
+  if(archOn()) document.getElementById('cau-truc').scrollIntoView({behavior:'smooth', block:'start'});
+});
 
 kpis(); seg(); render(); renderExcl(); renderX(); progress();
 </script>
