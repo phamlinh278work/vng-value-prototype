@@ -112,6 +112,38 @@ td.note .tag{margin-bottom:4px}
 .excl td.feat{min-width:300px}
 .excl td.why{font-size:13px;color:var(--ink-2);width:300px}
 
+/* Phản hồi */
+.fbbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:12px;padding:12px 16px;margin-bottom:6px}
+.fbbar label{font-size:13px;font-weight:600;color:var(--accent-ink)}
+.fbbar input{font:inherit;font-size:13px;padding:7px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:240px}
+.fbbar .hint{font-size:12.5px;color:var(--ink-2);flex:1;min-width:260px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.primary:hover{filter:brightness(1.06);border-color:var(--accent)}
+.progress{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.progress b{color:var(--ink)}
+td.fb{width:290px}
+td.fb .q{font-size:12px;color:var(--ink-2);margin:4px 0 8px}
+.fbopts{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.fbopt{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer}
+.fbopt:hover{border-color:var(--ink-3)}
+.fbopt.on[data-v="ok"]{background:var(--good-soft);border-color:var(--good);color:var(--good);font-weight:600}
+.fbopt.on[data-v="fix"]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:600}
+.fbopt.on[data-v="drop"]{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:600}
+.fbnote{display:block;width:100%;font:inherit;font-size:12.5px;line-height:1.45;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);resize:vertical;min-height:34px}
+.fbnote:focus,.fbbar input:focus,.xrow input:focus,.xrow select:focus{outline:2px solid var(--accent);outline-offset:1px}
+tr.has-fb td.code{color:var(--accent)}
+tr.has-fb td.code::after{content:" ✓";font-weight:700}
+.fbcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.xhead,.xrow{display:grid;grid-template-columns:1fr 1.5fr 170px 32px;gap:8px;align-items:center}
+.xhead{font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.xrow{margin-bottom:8px}
+.xrow input,.xrow select{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+.xdel{border:0;background:transparent;color:var(--ink-3);cursor:pointer;font-size:20px;line-height:1}
+.xdel:hover{color:var(--bad)}
+.xempty{font-size:13px;color:var(--ink-3);margin:0 0 10px}
+.excl td.fbx{width:280px}
+.excl td.fbx label{display:flex;gap:6px;align-items:center;font-size:12.5px;margin-bottom:6px;cursor:pointer}
+
 .foot{margin-top:18px;color:var(--ink-3);font-size:12px}
 .foot p{margin:0 0 4px}
 
@@ -126,6 +158,11 @@ td.note .tag{margin-bottom:4px}
   td.feat{min-width:0}
   td.src span{display:inline;margin-right:8px}
   td.note:empty{display:none}
+  .xhead{display:none}
+  .xrow{grid-template-columns:1fr 32px}
+  .xrow input,.xrow select{grid-column:1}
+  .xrow .xdel{grid-column:2;grid-row:1}
+  .fbbar input{min-width:0;flex:1}
   .toolbar{position:static}
   .search{min-width:0;flex:1 1 100%;order:-1}
   .spacer{display:none}
@@ -133,6 +170,7 @@ td.note .tag{margin-bottom:4px}
 @media print{
   body{background:#fff;font-size:12px}
   .toolbar{display:none !important}
+  .fbbar .hint,.xdel,#xadd{display:none}
   .group,.card,.kpi{box-shadow:none;break-inside:avoid-page}
   tr{break-inside:avoid}
   .chip::after{content:""}
@@ -175,23 +213,45 @@ td.note .tag{margin-bottom:4px}
       <ul>
         <li>Tính năng nào <b>không còn dùng</b>, hoặc DIP đang có mà danh sách <b>còn thiếu</b>.</li>
         <li>Trả lời các dòng <b>"Cần Value xác nhận"</b>. "Câu N" là số câu trong file câu hỏi gửi kèm.</li>
-        <li>Gửi góp ý về Linh <b>trước 16h thứ 6, 18/12</b>. Anh Hoàng Anh là đầu mối tổng hợp.</li>
+        <li>Ghi phản hồi ngay trong bảng, xong bấm <b>Tải phản hồi</b> và gửi về Linh <b>trước 16h thứ 6, 18/12</b>. Anh Hoàng Anh là đầu mối tổng hợp.</li>
       </ul>
       <p style="margin-top:8px">Demo vẽ rộng hơn V1: danh sách cuối trang là phần bổ sung, <b>không làm ở V1</b>. <a href="https://phamlinh278work.github.io/vng-value-prototype/#s-19-33725" target="_blank" rel="noopener">Xem các luồng đề xuất ↗</a></p>
     </div>
+  </section>
+
+  <section class="fbbar" aria-label="Phản hồi">
+    <label for="who">Người góp ý</label>
+    <input id="who" type="text" placeholder="Họ tên, phòng ban" autocomplete="name">
+    <span class="hint">Ghi phản hồi ngay ở cột "Phản hồi của Value". Phản hồi tự lưu trên trình duyệt này. Ghi xong bấm <b>Tải phản hồi</b> rồi gửi file, hoặc <b>Sao chép</b> để dán vào chat.</span>
   </section>
 
   <div class="toolbar" role="toolbar" aria-label="Lọc danh sách">
     <div class="seg" id="seg"></div>
     <input class="search" id="q" type="search" placeholder="Tìm tính năng, mã, mục DIP…" aria-label="Tìm tính năng">
     <span class="spacer"></span>
-    <button class="btn" id="csv" type="button">Tải CSV</button>
+    <span class="progress" id="progress" aria-live="polite"></span>
+    <button class="btn" id="copy" type="button">Sao chép</button>
+    <button class="btn primary" id="csv" type="button">Tải phản hồi</button>
     <button class="btn" type="button" onclick="window.print()">In</button>
     <a class="btn" id="demo" target="_blank" rel="noopener">Mở demo ↗</a>
   </div>
 
   <main id="list"></main>
   <div class="empty" id="empty">Không có tính năng nào khớp bộ lọc.</div>
+
+  <h2 class="section">Tính năng DIP đang có mà danh sách còn thiếu</h2>
+  <p class="section">Anh chị ghi thêm ở đây, mỗi dòng một tính năng.</p>
+  <section class="fbcard">
+    <div class="xhead"><span>Tính năng</span><span>Mô tả ngắn</span><span>Có ở</span><span></span></div>
+    <div id="xlist"></div>
+    <button class="btn" id="xadd" type="button">+ Thêm tính năng còn thiếu</button>
+  </section>
+
+  <h2 class="section">Góp ý chung về demo</h2>
+  <p class="section">Màn nào chưa đúng nghiệp vụ, luồng nào chưa đúng cách Value đang làm, số liệu nào sai…</p>
+  <section class="fbcard">
+    <textarea class="fbnote" id="general" rows="5" placeholder="Ghi góp ý chung…"></textarea>
+  </section>
 
   <h2 class="section">Có trên demo nhưng là phần bổ sung, không đưa vào V1</h2>
   <p class="section">DIP không có các phần dưới đây. Demo vẽ để Value xem trước; V1 không làm. Mục gắn nhãn <span class="tag law">Pháp lý</span> liên quan quy định hiện hành: Value và pháp chế cho ý kiến có cần làm sớm hơn không.</p>
@@ -525,9 +585,21 @@ const EXCL = [
   {n:'Cơ sở giá trị, bên sử dụng kết quả, hiệu lực chứng thư ngay trên hợp đồng', why:'DIP nhập ở chứng thư (câu 25, 31).', s:[['s-1-8292','Thêm hợp đồng']]}
 ];
 
+/* Phản hồi: lưu trên trình duyệt (localStorage) */
+const KEY = 'vng-value-v1-phan-hoi';
+let fb; try { fb = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { fb = {}; }
+fb.rows = fb.rows || {}; fb.excl = fb.excl || {}; fb.extra = fb.extra || []; fb.general = fb.general || ''; fb.who = fb.who || '';
+const OPTS = [['ok','Đúng'],['fix','Cần sửa'],['drop','Không dùng']];
+const OPT_T = Object.fromEntries(OPTS);
+const SRC_OPTS = ['', 'DIP desktop', 'DIP web', 'Cả hai', 'Không rõ'];
+const hasFb = c => { const r = fb.rows[c]; return !!(r && (r.v || (r.t||'').trim())); };
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(fb)); } catch(e) {} progress(); seg(); }
+function progress(){ document.getElementById('progress').innerHTML = `Đã phản hồi <b>${F.filter(x=>hasFb(x.c)).length}</b>/${F.length}`; }
+
 const FILTERS = [
   {k:'all', t:'Tất cả', f:()=>true},
-  {k:'st', t:'Cần Value xác nhận', f:x=>!!x.st}
+  {k:'st', t:'Cần Value xác nhận', f:x=>!!x.st},
+  {k:'todo', t:'Chưa phản hồi', f:x=>!hasFb(x.c)}
 ];
 let cur = 'all', term = '';
 
@@ -549,13 +621,18 @@ function seg(){
     `<button type="button" data-k="${o.k}" class="${o.k===cur?'on':''}" aria-pressed="${o.k===cur}">${o.t} <b>${F.filter(o.f).length}</b></button>`).join('');
 }
 
+function fbCtl(c, ph){
+  const r = fb.rows[c] || {};
+  return `<div class="fbopts" data-key="${c}" role="group" aria-label="Đánh giá ${c}">${OPTS.map(([v,l])=>`<button type="button" class="fbopt${r.v===v?' on':''}" data-v="${v}" aria-pressed="${r.v===v}">${l}</button>`).join('')}</div><textarea class="fbnote" data-key="${c}" rows="1" placeholder="${ph}" aria-label="Ghi chú ${c}">${esc(r.t||'')}</textarea>`;
+}
+
 function row(x){
-  return `<tr>
+  return `<tr data-code="${x.c}" class="${hasFb(x.c)?'has-fb':''}">
     <td class="code">${x.c}</td>
     <td class="feat"><div class="name">${esc(x.n)}</div><div class="desc">${esc(x.d)}</div></td>
     <td class="src">${x.src.map(s=>`<span>${esc(s)}</span>`).join('')}</td>
     <td class="demo">${chips(x.s).replace('<div class="chips">','<div class="chips" style="margin-top:0">')}${x.extra?`<div class="extra"><b>Demo vẽ thêm (không làm V1):</b> ${esc(x.extra)}</div>`:''}</td>
-    <td class="note">${x.st?`<span class="tag st">Cần Value xác nhận</span><div>${esc(x.st)}</div>`:''}</td>
+    <td class="fb">${x.st?`<span class="tag st">Cần Value xác nhận</span><div class="q">${esc(x.st)}</div>`:''}${fbCtl(x.c, x.st?'Trả lời câu hỏi…':'Ghi chú (nếu có)…')}</td>
   </tr>`;
 }
 
@@ -573,7 +650,7 @@ function render(){
     return `<section class="group">
       <div class="ghead"><h3>${g.id}. ${esc(g.name)}</h3><span class="gcount">${cnt}</span></div>
       <table>
-        <thead><tr><th>Mã</th><th>Tính năng (như DIP đang có)</th><th>Có trong DIP</th><th>Màn demo</th><th>Lưu ý</th></tr></thead>
+        <thead><tr><th>Mã</th><th>Tính năng (như DIP đang có)</th><th>Có trong DIP</th><th>Màn demo</th><th>Phản hồi của Value</th></tr></thead>
         <tbody>${rows.map(row).join('')}</tbody>
       </table>
     </section>`;
@@ -583,32 +660,75 @@ function render(){
 
 function renderExcl(){
   document.getElementById('excl').innerHTML = `<table>
-    <thead><tr><th>#</th><th>Phần bổ sung trên demo</th><th>Vì sao không vào V1</th><th>Xem trên demo</th></tr></thead>
+    <thead><tr><th>#</th><th>Phần bổ sung trên demo</th><th>Vì sao không vào V1</th><th>Xem trên demo</th><th>Value muốn có ở V1?</th></tr></thead>
     <tbody>${EXCL.map((x,i)=>`<tr>
       <td class="code">${i+1}</td>
       <td class="feat"><div class="name">${esc(x.n)}</div>${x.law?'<span class="tag law">Pháp lý</span>':''}</td>
       <td class="why">${esc(x.why)}</td>
       <td class="demo">${chips(x.s)}</td>
+      <td class="fbx"><label><input type="checkbox" class="xwant" data-i="${i+1}"${(fb.excl[i+1]||{}).want?' checked':''}> Muốn có ở V1</label><textarea class="fbnote xnote" data-i="${i+1}" rows="1" placeholder="Lý do (nếu có)…" aria-label="Lý do mục ${i+1}">${esc((fb.excl[i+1]||{}).t||'')}</textarea></td>
     </tr>`).join('')}</tbody></table>`;
+}
+
+function renderX(){
+  const el = document.getElementById('xlist');
+  el.innerHTML = fb.extra.length ? fb.extra.map((x,i)=>`<div class="xrow">
+      <input data-i="${i}" data-f="n" value="${esc(x.n||'')}" placeholder="Tên tính năng" aria-label="Tên tính năng ${i+1}">
+      <input data-i="${i}" data-f="d" value="${esc(x.d||'')}" placeholder="Mô tả ngắn, đang dùng thế nào" aria-label="Mô tả ${i+1}">
+      <select data-i="${i}" data-f="src" aria-label="Có ở ${i+1}">${SRC_OPTS.map(o=>`<option value="${o}"${(x.src||'')===o?' selected':''}>${o||'Có ở…'}</option>`).join('')}</select>
+      <button type="button" class="xdel" data-i="${i}" title="Xóa dòng này" aria-label="Xóa dòng ${i+1}">×</button>
+    </div>`).join('') : '<p class="xempty">Chưa có dòng nào.</p>';
+}
+
+function download(name, text){
+  const blob = new Blob(['﻿' + text], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
 }
 
 function csv(){
   const q = v => '"' + String(v??'').replace(/"/g,'""') + '"';
-  const lines = [['Mã','Nhóm','Tính năng','Mô tả (như DIP đang có)','Có trong DIP','Demo vẽ thêm (không làm V1)','Cần Value xác nhận','Màn demo'].map(q).join(',')];
+  const L = [];
+  L.push([q('Phản hồi danh sách tính năng V1 · VNG Value')].join(','));
+  L.push([q('Người góp ý'), q(fb.who)].join(','));
+  L.push([q('Thời điểm tải'), q(new Date().toLocaleString('vi-VN'))].join(','));
+  L.push('');
+  L.push(['Mã','Nhóm','Tính năng','Có trong DIP','Câu hỏi cho Value','Đánh giá','Ghi chú / trả lời','Màn demo'].map(q).join(','));
   F.forEach(x=>{
-    const g = GROUPS.find(g=>x.c.startsWith(g.id+'-'));
-    lines.push([x.c, g.name, x.n, x.d, x.src.join('; '), x.extra||'', x.st||'',
-      x.s.map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(','));
+    const g = GROUPS.find(g=>x.c.startsWith(g.id+'-')); const r = fb.rows[x.c] || {};
+    L.push([x.c, g.name, x.n, x.src.join('; '), x.st||'', OPT_T[r.v]||'', r.t||'', x.s.map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(','));
   });
-  lines.push('');
-  lines.push(['','Bổ sung (không vào V1)','Phần bổ sung','Vì sao','Pháp lý','','','Màn demo'].map(q).join(','));
-  EXCL.forEach((x,i)=>lines.push([`X-${i+1}`,'Bổ sung',x.n,x.why,x.law?'Có':'','','',x.s.map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(',')));
-  const blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'VNG_Value_tinh_nang_V1.csv';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  L.push('');
+  L.push(['Tính năng còn thiếu','Mô tả','Có ở'].map(q).join(','));
+  fb.extra.filter(x=>(x.n||x.d||'').trim()).forEach(x=>L.push([x.n||'', x.d||'', x.src||''].map(q).join(',')));
+  L.push('');
+  L.push(['#','Phần bổ sung (không vào V1)','Value muốn có ở V1','Lý do'].map(q).join(','));
+  EXCL.forEach((x,i)=>{ const r = fb.excl[i+1] || {}; L.push([`X-${i+1}`, x.n, r.want?'Có':'', r.t||''].map(q).join(',')); });
+  L.push('');
+  L.push([q('Góp ý chung'), q(fb.general)].join(','));
+  const who = (fb.who||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  download(`Phan_hoi_tinh_nang_V1${who?'_'+who:''}.csv`, L.join('\r\n'));
+}
+
+function summary(){
+  const out = [`Phản hồi danh sách tính năng V1${fb.who?' · '+fb.who:''}`];
+  const rows = F.filter(x=>hasFb(x.c));
+  if(rows.length){ out.push(''); rows.forEach(x=>{ const r = fb.rows[x.c]; out.push(`${x.c} ${x.n}: ${[OPT_T[r.v], (r.t||'').trim()].filter(Boolean).join(' — ')}`); }); }
+  const ex = fb.extra.filter(x=>(x.n||x.d||'').trim());
+  if(ex.length){ out.push('', 'Tính năng còn thiếu:'); ex.forEach(x=>out.push(`- ${x.n||'(chưa đặt tên)'}${x.d?': '+x.d:''}${x.src?' ('+x.src+')':''}`)); }
+  const want = EXCL.map((x,i)=>[x,fb.excl[i+1]||{},i+1]).filter(([,r])=>r.want||(r.t||'').trim());
+  if(want.length){ out.push('', 'Phần bổ sung:'); want.forEach(([x,r,i])=>out.push(`- X-${i} ${x.n}: ${[r.want?'Muốn có ở V1':'', (r.t||'').trim()].filter(Boolean).join(' — ')}`)); }
+  if(fb.general.trim()){ out.push('', 'Góp ý chung:', fb.general.trim()); }
+  return out.join('\n');
+}
+
+async function copySummary(){
+  const text = summary(); const btn = document.getElementById('copy');
+  try { await navigator.clipboard.writeText(text); }
+  catch(e){ const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  btn.textContent = 'Đã sao chép'; setTimeout(()=>btn.textContent = 'Sao chép', 1800);
 }
 
 document.getElementById('seg').addEventListener('click', e=>{
@@ -617,9 +737,45 @@ document.getElementById('seg').addEventListener('click', e=>{
 });
 document.getElementById('q').addEventListener('input', e=>{ term = e.target.value; render(); });
 document.getElementById('csv').addEventListener('click', csv);
+document.getElementById('copy').addEventListener('click', copySummary);
+
+const markRow = c => { const tr = document.querySelector(`tr[data-code="${c}"]`); if(tr) tr.classList.toggle('has-fb', hasFb(c)); };
+document.getElementById('list').addEventListener('click', e=>{
+  const b = e.target.closest('.fbopt'); if(!b) return;
+  const c = b.parentElement.dataset.key; const r = fb.rows[c] = fb.rows[c] || {};
+  r.v = r.v === b.dataset.v ? '' : b.dataset.v;
+  b.parentElement.querySelectorAll('.fbopt').forEach(o=>{ const on = o.dataset.v === r.v; o.classList.toggle('on', on); o.setAttribute('aria-pressed', on); });
+  markRow(c); save();
+});
+document.getElementById('list').addEventListener('input', e=>{
+  const t = e.target.closest('textarea.fbnote'); if(!t) return;
+  const c = t.dataset.key; (fb.rows[c] = fb.rows[c] || {}).t = t.value; markRow(c); save();
+});
+document.getElementById('excl').addEventListener('input', e=>{
+  const el = e.target; const i = el.dataset.i; if(!i) return;
+  const r = fb.excl[i] = fb.excl[i] || {};
+  if(el.classList.contains('xwant')) r.want = el.checked; else r.t = el.value;
+  save();
+});
+document.getElementById('xlist').addEventListener('input', e=>{
+  const el = e.target; if(el.dataset.f == null) return;
+  fb.extra[+el.dataset.i][el.dataset.f] = el.value; save();
+});
+document.getElementById('xlist').addEventListener('click', e=>{
+  const b = e.target.closest('.xdel'); if(!b) return;
+  fb.extra.splice(+b.dataset.i, 1); renderX(); save();
+});
+document.getElementById('xadd').addEventListener('click', ()=>{
+  fb.extra.push({n:'', d:'', src:''}); renderX(); save();
+  const ins = document.querySelectorAll('#xlist input[data-f="n"]'); if(ins.length) ins[ins.length-1].focus();
+});
+const gen = document.getElementById('general'); gen.value = fb.general;
+gen.addEventListener('input', ()=>{ fb.general = gen.value; save(); });
+const who = document.getElementById('who'); who.value = fb.who;
+who.addEventListener('input', ()=>{ fb.who = who.value; save(); });
 document.getElementById('demo').href = DEMO + '#s-1-21780';
 
-kpis(); seg(); render(); renderExcl();
+kpis(); seg(); render(); renderExcl(); renderX(); progress();
 </script>
 </body>
 </html>
