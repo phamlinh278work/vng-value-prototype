@@ -258,7 +258,7 @@ tr.flash td{animation:flash 1.6s ease-out}
         <li class="archonly"><b>Cột "Liên hệ":</b> tính năng lấy dữ liệu từ đâu, đưa sang đâu. Bấm mã để nhảy tới dòng đó.</li>
         <li><b>"Demo vẽ thêm":</b> phần trên màn đó là bổ sung, V1 không làm.</li>
         <li><span class="tag st">Cần Value xác nhận</span> DIP có nhưng đang lỗi, chưa rõ còn dùng không, hoặc cần Value cho số liệu thật.</li>
-        <li><span class="tag nw" style="margin-left:0">Mới · Value bổ sung</span> Dòng thêm ngày 21/12 theo phản hồi của Value. Dòng nào DIP chưa có sẽ được chốt khi khóa phạm vi V1. Mã dòng mới có chỗ nhảy số để khớp với các tài liệu khác.</li>
+        <li><span class="tag nw" style="margin-left:0">Mới · Value bổ sung</span> Dòng thêm ngày 17/12 theo phản hồi của Value. Dòng nào DIP chưa có sẽ được chốt khi khóa phạm vi V1. Mã dòng mới có chỗ nhảy số để khớp với các tài liệu khác.</li>
       </ul>
     </div>
     <div class="card">
@@ -267,7 +267,7 @@ tr.flash td{animation:flash 1.6s ease-out}
         <li>Tính năng nào <b>không còn dùng</b>, hoặc DIP đang có mà danh sách <b>còn thiếu</b>.</li>
         <li>Trả lời các dòng <b>"Cần Value xác nhận"</b>. "Câu N" là số câu trong file câu hỏi gửi kèm.</li>
         <li>Ghi phản hồi ngay trong bảng, xong bấm <b>Tải phản hồi</b> và gửi về Linh <b>trước 16h thứ 6, 18/12</b>. Anh Hoàng Anh là đầu mối tổng hợp.</li>
-        <li><b>Cập nhật 21/12:</b> thêm 11 dòng theo phản hồi đợt 1 của Value. Bấm lọc <b>"Mới thêm 21/12"</b> để xem và cho ý kiến.</li>
+        <li><b>Cập nhật 17/12:</b> thêm 11 dòng theo phản hồi đợt 1 của Value. Bấm lọc <b>"Mới thêm 17/12"</b> để xem và cho ý kiến.</li>
       </ul>
       <p style="margin-top:8px">Demo vẽ rộng hơn V1: danh sách cuối trang là phần bổ sung, <b>không làm ở V1</b>. <a href="https://phamlinh278work.github.io/vng-value-prototype/#s-19-33725" target="_blank" rel="noopener">Xem các luồng đề xuất ↗</a></p>
     </div>
@@ -353,7 +353,7 @@ tr.flash td{animation:flash 1.6s ease-out}
     <p>Nguồn: hợp đồng DIP desktop 2020 và biên bản nghiệm thu 2021, phụ lục nâng cấp 2021, hợp đồng nâng cấp DIP web 2025, khảo sát DIP web ngày 11/11/2026, họp ngày 09/11/2026.</p>
     <p>Phần desktop (nhân viên, kế toán, chăm sóc khách hàng) mới đọc từ hợp đồng, chưa xem tận mắt. Đề nghị một buổi xem DIP desktop cùng kế toán để đối chiếu.</p>
     <p class="archonly">Mục "Cấu trúc hệ thống" và cột "Liên hệ" là bản PO dựng từ mô tả nghiệp vụ, không phải thiết kế kỹ thuật; đối tác phát triển sẽ làm phần kỹ thuật.</p>
-    <p>PO lập ngày 17/12/2026; cập nhật 21/12/2026: thêm dòng mới theo phản hồi đợt 1 của Value.</p>
+    <p>PO lập ngày 17/12/2026; thêm dòng mới theo phản hồi đợt 1 của Value.</p>
   </footer>
 </div>
 
@@ -812,7 +812,7 @@ const LINKS = [
   ['L-02','L-03','danh sách nhận của chiến dịch'],
   ['L-03','L-04','kết quả gửi'],
   ['L-03','L-05','mẫu chúc mừng'],
-  /* Dòng mới 21/12 */
+  /* Dòng mới 17/12 */
   ['E-06','A-08','việc được giao'],
   ['B-02','A-08','việc sắp tới hạn trong ngày'],
   ['E-16','A-08','hạn xử lý, cờ rủi ro'],
@@ -857,7 +857,7 @@ function progress(){ document.getElementById('progress').innerHTML = `Đã phả
 const FILTERS = [
   {k:'all', t:'Tất cả', f:()=>true},
   {k:'st', t:'Cần Value xác nhận', f:x=>!!x.st},
-  {k:'nw', t:'Mới thêm 21/12', f:x=>!!x.nw},
+  {k:'nw', t:'Mới thêm 17/12', f:x=>!!x.nw},
   {k:'todo', t:'Chưa phản hồi', f:x=>!hasFb(x.c)}
 ];
 let cur = 'all', term = '';
@@ -886,7 +886,7 @@ function rel(c){
 function kpis(){
   const items = [
     ['', F.length, 'tính năng V1'],
-    ['', F.filter(x=>x.nw).length, 'dòng mới thêm 21/12'],
+    ['', F.filter(x=>x.nw).length, 'dòng mới thêm 17/12'],
     ['', F.filter(x=>x.st).length, 'cần Value xác nhận'],
     ['', EXCL.filter(x=>!x.v1).length, 'phần bổ sung không làm ở V1']
   ];
