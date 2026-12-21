@@ -405,10 +405,10 @@ const F = [
    s:[['s-1-87649','NV kinh doanh'],['s-1-88408','Chuyên viên'],['s-23-119413','TP Nghiệp vụ'],['s-1-90695','Tùy chỉnh']]},
   {c:'A-13', nw:1, n:'Tham số mã tự tăng: mã hợp đồng, mã CT', src:['Value bổ sung 17/12'],
    d:'Khai báo quy tắc sinh mã tự tăng: mã hợp đồng (hiện dạng VYYMM####), mã CT.',
-   s:[], st:'"Mã CT" là mã chứng thư hay mã chứng từ? Tính năng này có ở DIP desktop hay DIP web?'},
+   s:[['s-100-56600','Mã tự tăng']], st:'"Mã CT" là mã chứng thư hay mã chứng từ? Tính năng này có ở DIP desktop hay DIP web?'},
   {c:'A-14', nw:1, n:'Tham số tiền tệ, quy đổi tiền tệ và thời gian', src:['Value bổ sung 17/12'],
    d:'Khai báo tham số hệ thống: loại tiền, tỷ giá quy đổi tiền tệ, quy đổi thời gian.',
-   s:[], st:'"Quy đổi thời gian" dùng vào việc gì? Tỷ giá nhập tay hay lấy tự động? Tính năng này có ở DIP desktop hay DIP web?'},
+   s:[['s-102-57217','Tiền tệ và thời gian']], st:'"Quy đổi thời gian" dùng vào việc gì? Tỷ giá nhập tay hay lấy tự động? Tính năng này có ở DIP desktop hay DIP web?'},
 
   /* B. Nhân viên */
   {c:'B-01', n:'Thông tin nhân viên theo phòng ban, nhóm', src:['DIP desktop · mục 7, 8'],
@@ -559,7 +559,7 @@ const F = [
    s:[['s-79-62073','Gọi AI']], miss:'Chưa vẽ.', st:'Họp 09/11 nói để sau. Value đang dùng Gọi AI để làm gì, có cần ở V1 không?'},
   {c:'G-13', nw:1, n:'Cảnh báo đơn giá vượt khung', src:['Value bổ sung 17/12'],
    d:'Value cung cấp bảng tuyến đường và đơn giá; phần mềm so với thông tin của tài sản thẩm định và cảnh báo khi đơn giá lệch quá biên độ % cho phép.',
-   s:[], st:'DIP đang có tính năng này chưa? Bảng tuyến đường, đơn giá do ai cập nhật, bao lâu một lần? Biên độ % là bao nhiêu?'},
+   s:[['s-102-57695','Bảng giá tuyến đường'],['s-103-58413','Cảnh báo trên bảng tính']], st:'DIP đang có tính năng này chưa? Bảng tuyến đường, đơn giá do ai cập nhật, bao lâu một lần? Biên độ % là bao nhiêu?'},
 
   /* H. Chứng thư */
   {c:'H-01', n:'Danh sách chứng thư', src:['DIP web'],
@@ -632,10 +632,10 @@ const F = [
    s:[['s-19-54032','Sổ quỹ'],['s-19-53311','Lập phiếu chi'],['s-79-45158','Lập phiếu thu'],['s-79-45289','Lập phiếu chi khác']], miss:'Màn lập phiếu thu.', st:'Vẽ theo hợp đồng DIP, chưa đối chiếu bản desktop. Cần buổi xem cùng kế toán.'},
   {c:'J-07', nw:1, n:'Tài khoản ngân hàng', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
    d:'Quản lý tài khoản ngân hàng của công ty, đi cùng quỹ (J-06).',
-   s:[], st:'Value ghi thêm trong "Tác vụ Admin". Cần buổi xem DIP desktop cùng kế toán để mô tả.'},
+   s:[['s-103-59532','Ngân hàng']], st:'Value ghi thêm trong "Tác vụ Admin". Cần buổi xem DIP desktop cùng kế toán để mô tả.'},
   {c:'J-08', nw:1, n:'Hóa đơn', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
    d:'Theo dõi hóa đơn của hợp đồng.',
-   s:[], st:'Xuất hóa đơn điện tử từ phần mềm hay chỉ ghi số hóa đơn? Cần buổi xem DIP desktop cùng kế toán.'},
+   s:[['s-104-60235','Hóa đơn']], st:'Xuất hóa đơn điện tử từ phần mềm hay chỉ ghi số hóa đơn? Cần buổi xem DIP desktop cùng kế toán.'},
 
   /* K. Báo cáo */
   {c:'K-01', n:'Báo cáo Cục quản lý giá (nay gửi Bộ Tài chính)', src:['DIP desktop · mục 58'],
@@ -655,10 +655,10 @@ const F = [
    s:[['s-22-113215','Báo cáo quản trị']], st:'Báo cáo cần những số liệu nào? Làm bằng trình tạo báo cáo (K-10) được không?'},
   {c:'K-09', nw:1, n:'Chốt doanh số', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
    d:'Thao tác chốt doanh số theo kỳ; xuất theo chi nhánh; ai xem được gì theo phân quyền.',
-   s:[], st:'Chốt theo kỳ nào (tháng, quý)? Chốt xong có sửa được không?'},
+   s:[['s-104-60946','Chốt doanh số']], st:'Chốt theo kỳ nào (tháng, quý)? Chốt xong có sửa được không?'},
   {c:'K-10', nw:1, n:'Trình tạo báo cáo', src:['Value bổ sung 17/12'],
    d:'Thay cho làm từng báo cáo cố định: liệt kê các nội dung thông tin để người dùng chọn và ghép thành báo cáo.',
-   s:[], st:'Value muốn tạo những báo cáo nào bằng cách này? Báo cáo gửi Bộ Tài chính (K-01) có giữ mẫu cố định không?'},
+   s:[['s-104-61485','Tạo báo cáo']], st:'Value muốn tạo những báo cáo nào bằng cách này? Báo cáo gửi Bộ Tài chính (K-01) có giữ mẫu cố định không?'},
 
   /* L. CSKH */
   {c:'L-01', n:'Gửi email, SMS cho khách ngay trên giao diện', src:['DIP desktop · mục 35'],
