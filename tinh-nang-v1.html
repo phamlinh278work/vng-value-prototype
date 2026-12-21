@@ -67,6 +67,8 @@ h1{font-size:28px;line-height:1.2;margin:6px 0 6px;font-weight:700;letter-spacin
 .tag.none{background:var(--bad-soft);color:var(--bad)}
 .tag.st{background:var(--accent-soft);color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
 .tag.law{background:var(--blue-soft);color:var(--blue)}
+.tag.nw{background:var(--good-soft);color:var(--good);margin-left:6px;text-decoration:none;white-space:normal}
+td.why .tag.nw{margin-left:0}
 
 .toolbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;margin-bottom:6px;background:var(--page)}
 .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;flex-wrap:wrap}
@@ -246,6 +248,7 @@ tr.flash td{animation:flash 1.6s ease-out}
         <li><b>DIP nâng cấp 2021 · mục n:</b> 13 hạng mục nâng cấp năm 2021.</li>
         <li><b>DIP web 2025:</b> hợp đồng nâng cấp bản web năm 2025, nghiệm thu 26/08/2026.</li>
         <li><b>DIP web:</b> khảo sát bản web đang chạy ngày 11/11/2026.</li>
+        <li><b>Value bổ sung 17/12:</b> Value ghi thêm trong phản hồi đợt 1. <b>DIP desktop · theo Value:</b> Value cho biết DIP desktop đã có.</li>
       </ul>
     </div>
     <div class="card">
@@ -255,6 +258,7 @@ tr.flash td{animation:flash 1.6s ease-out}
         <li class="archonly"><b>Cột "Liên hệ":</b> tính năng lấy dữ liệu từ đâu, đưa sang đâu. Bấm mã để nhảy tới dòng đó.</li>
         <li><b>"Demo vẽ thêm":</b> phần trên màn đó là bổ sung, V1 không làm.</li>
         <li><span class="tag st">Cần Value xác nhận</span> DIP có nhưng đang lỗi, chưa rõ còn dùng không, hoặc cần Value cho số liệu thật.</li>
+        <li><span class="tag nw" style="margin-left:0">Mới · Value bổ sung</span> Dòng thêm ngày 21/12 theo phản hồi của Value. Dòng nào DIP chưa có sẽ được chốt khi khóa phạm vi V1. Mã dòng mới có chỗ nhảy số để khớp với các tài liệu khác.</li>
       </ul>
     </div>
     <div class="card">
@@ -263,6 +267,7 @@ tr.flash td{animation:flash 1.6s ease-out}
         <li>Tính năng nào <b>không còn dùng</b>, hoặc DIP đang có mà danh sách <b>còn thiếu</b>.</li>
         <li>Trả lời các dòng <b>"Cần Value xác nhận"</b>. "Câu N" là số câu trong file câu hỏi gửi kèm.</li>
         <li>Ghi phản hồi ngay trong bảng, xong bấm <b>Tải phản hồi</b> và gửi về Linh <b>trước 16h thứ 6, 18/12</b>. Anh Hoàng Anh là đầu mối tổng hợp.</li>
+        <li><b>Cập nhật 21/12:</b> thêm 11 dòng theo phản hồi đợt 1 của Value. Bấm lọc <b>"Mới thêm 21/12"</b> để xem và cho ý kiến.</li>
       </ul>
       <p style="margin-top:8px">Demo vẽ rộng hơn V1: danh sách cuối trang là phần bổ sung, <b>không làm ở V1</b>. <a href="https://phamlinh278work.github.io/vng-value-prototype/#s-19-33725" target="_blank" rel="noopener">Xem các luồng đề xuất ↗</a></p>
     </div>
@@ -348,7 +353,7 @@ tr.flash td{animation:flash 1.6s ease-out}
     <p>Nguồn: hợp đồng DIP desktop 2020 và biên bản nghiệm thu 2021, phụ lục nâng cấp 2021, hợp đồng nâng cấp DIP web 2025, khảo sát DIP web ngày 11/11/2026, họp ngày 09/11/2026.</p>
     <p>Phần desktop (nhân viên, kế toán, chăm sóc khách hàng) mới đọc từ hợp đồng, chưa xem tận mắt. Đề nghị một buổi xem DIP desktop cùng kế toán để đối chiếu.</p>
     <p class="archonly">Mục "Cấu trúc hệ thống" và cột "Liên hệ" là bản PO dựng từ mô tả nghiệp vụ, không phải thiết kế kỹ thuật; đối tác phát triển sẽ làm phần kỹ thuật.</p>
-    <p>PO lập ngày 17/12/2026.</p>
+    <p>PO lập ngày 17/12/2026; cập nhật 21/12/2026: thêm dòng mới theo phản hồi đợt 1 của Value.</p>
   </footer>
 </div>
 
@@ -395,6 +400,18 @@ const F = [
   {c:'A-07', n:'Cấu hình menu footer', src:['DIP web'],
    d:'Mục trong menu người dùng của bản web.',
    s:[], st:'Trên DIP web trang này đang lỗi (dừng ở "Authorizing…"). Value dùng mục này để làm gì, còn cần không?'},
+  {c:'A-08', nw:1, n:'Trang chủ "Việc của tôi" theo vai trò', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
+   d:'Mở phần mềm là thấy việc cần làm theo vai trò (nhân viên kinh doanh, chuyên viên, Trưởng phòng Nghiệp vụ), gồm mọi việc sắp tới hạn trong ngày, như giao diện DIP desktop; người dùng tùy chỉnh trang chủ.',
+   s:[['s-1-87649','NV kinh doanh'],['s-1-88408','Chuyên viên'],['s-23-119413','TP Nghiệp vụ'],['s-1-90695','Tùy chỉnh']]},
+  {c:'A-12', nw:1, n:'Dùng trên điện thoại như app', src:['Value bổ sung 17/12'],
+   d:'Bản web cài lên điện thoại như một app, không qua kho ứng dụng; nhận thông báo đẩy (lịch hẹn, việc được giao, việc sắp tới hạn), có thể gửi kèm về email.',
+   s:[['s-1-91136','Đăng nhập'],['s-1-91915','Việc của tôi'],['s-1-92988','Khảo sát']]},
+  {c:'A-13', nw:1, n:'Tham số mã tự tăng: mã hợp đồng, mã CT', src:['Value bổ sung 17/12'],
+   d:'Khai báo quy tắc sinh mã tự tăng: mã hợp đồng (hiện dạng VYYMM####), mã CT.',
+   s:[], st:'"Mã CT" là mã chứng thư hay mã chứng từ? Tính năng này có ở DIP desktop hay DIP web?'},
+  {c:'A-14', nw:1, n:'Tham số tiền tệ, quy đổi tiền tệ và thời gian', src:['Value bổ sung 17/12'],
+   d:'Khai báo tham số hệ thống: loại tiền, tỷ giá quy đổi tiền tệ, quy đổi thời gian.',
+   s:[], st:'"Quy đổi thời gian" dùng vào việc gì? Tỷ giá nhập tay hay lấy tự động? Tính năng này có ở DIP desktop hay DIP web?'},
 
   /* B. Nhân viên */
   {c:'B-01', n:'Thông tin nhân viên theo phòng ban, nhóm', src:['DIP desktop · mục 7, 8'],
@@ -499,6 +516,9 @@ const F = [
   {c:'E-14', n:'Hủy hợp đồng qua Excel', src:['DIP web'],
    d:'Nút "HỦY HĐ EXCEL" trên danh sách hợp đồng.',
    s:[], st:'Trên DIP web nút này bị ẩn nhãn. Value dùng nút này để làm gì?'},
+  {c:'E-16', nw:1, n:'Hạn xử lý (SLA), tải việc theo người, cờ rủi ro', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
+   d:'Theo dõi hạn xử lý từng hồ sơ, tải việc của từng người, cờ rủi ro. Nâng cấp so với DIP: thông báo đẩy khi sắp tới hạn hoặc quá hạn (A-12).',
+   s:[['s-23-119413','Trang chủ TP Nghiệp vụ']]},
 
   /* F. Lịch hẹn */
   {c:'F-01', n:'Lịch hẹn và tự động nhắc', src:['DIP desktop · mục 31, 32','DIP web','DIP web 2025'],
@@ -540,6 +560,9 @@ const F = [
   {c:'G-10', n:'Gọi AI hỗ trợ', src:['DIP web 2025','DIP web'],
    d:'Dùng tài khoản AI của công ty, gửi câu hỏi và nhận câu trả lời ngay trên màn tài sản.',
    s:[['s-79-62073','Gọi AI']], miss:'Chưa vẽ.', st:'Họp 09/11 nói để sau. Value đang dùng Gọi AI để làm gì, có cần ở V1 không?'},
+  {c:'G-13', nw:1, n:'Cảnh báo đơn giá vượt khung', src:['Value bổ sung 17/12'],
+   d:'Value cung cấp bảng tuyến đường và đơn giá; phần mềm so với thông tin của tài sản thẩm định và cảnh báo khi đơn giá lệch quá biên độ % cho phép.',
+   s:[], st:'DIP đang có tính năng này chưa? Bảng tuyến đường, đơn giá do ai cập nhật, bao lâu một lần? Biên độ % là bao nhiêu?'},
 
   /* H. Chứng thư */
   {c:'H-01', n:'Danh sách chứng thư', src:['DIP web'],
@@ -610,6 +633,12 @@ const F = [
   {c:'J-06', n:'Quỹ: thu chi, chi khác, in phiếu', src:['DIP desktop · mục 48, 49, 50'],
    d:'Thu, chi theo giao dịch; chi khác; in phiếu thu, phiếu chi từ phần mềm.',
    s:[['s-19-54032','Sổ quỹ'],['s-19-53311','Lập phiếu chi'],['s-79-45158','Lập phiếu thu'],['s-79-45289','Lập phiếu chi khác']], miss:'Màn lập phiếu thu.', st:'Vẽ theo hợp đồng DIP, chưa đối chiếu bản desktop. Cần buổi xem cùng kế toán.'},
+  {c:'J-07', nw:1, n:'Tài khoản ngân hàng', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
+   d:'Quản lý tài khoản ngân hàng của công ty, đi cùng quỹ (J-06).',
+   s:[], st:'Value ghi thêm trong "Tác vụ Admin". Cần buổi xem DIP desktop cùng kế toán để mô tả.'},
+  {c:'J-08', nw:1, n:'Hóa đơn', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
+   d:'Theo dõi hóa đơn của hợp đồng.',
+   s:[], st:'Xuất hóa đơn điện tử từ phần mềm hay chỉ ghi số hóa đơn? Cần buổi xem DIP desktop cùng kế toán.'},
 
   /* K. Báo cáo */
   {c:'K-01', n:'Báo cáo Cục quản lý giá (nay gửi Bộ Tài chính)', src:['DIP desktop · mục 58'],
@@ -624,6 +653,15 @@ const F = [
   {c:'K-04', n:'Báo cáo thu – chi', src:['DIP desktop · mục 61'],
    d:'Thu – chi theo tháng, quý, năm.',
    s:[['s-19-55846','Báo cáo kế toán'],['s-19-38431','Thu – chi 6 tháng']]},
+  {c:'K-06', nw:1, n:'Báo cáo quản trị tháng cho Ban giám đốc', src:['Value bổ sung 17/12'],
+   d:'Báo cáo quản trị hằng tháng cho Ban giám đốc. DIP chưa có.',
+   s:[['s-22-113215','Báo cáo quản trị']], st:'Báo cáo cần những số liệu nào? Làm bằng trình tạo báo cáo (K-10) được không?'},
+  {c:'K-09', nw:1, n:'Chốt doanh số', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
+   d:'Thao tác chốt doanh số theo kỳ; xuất theo chi nhánh; ai xem được gì theo phân quyền.',
+   s:[], st:'Chốt theo kỳ nào (tháng, quý)? Chốt xong có sửa được không?'},
+  {c:'K-10', nw:1, n:'Trình tạo báo cáo', src:['Value bổ sung 17/12'],
+   d:'Thay cho làm từng báo cáo cố định: liệt kê các nội dung thông tin để người dùng chọn và ghép thành báo cáo.',
+   s:[], st:'Value muốn tạo những báo cáo nào bằng cách này? Báo cáo gửi Bộ Tài chính (K-01) có giữ mẫu cố định không?'},
 
   /* L. CSKH */
   {c:'L-01', n:'Gửi email, SMS cho khách ngay trên giao diện', src:['DIP desktop · mục 35'],
@@ -645,8 +683,8 @@ const F = [
 
 /* Phần bổ sung trên demo: không đưa vào V1 */
 const EXCL = [
-  {n:'Trang chủ "Việc của tôi" theo vai trò, tùy chỉnh trang chủ', why:'DIP không có trang chủ. V1 vào thẳng danh sách hợp đồng.', s:[['s-1-87649','NV kinh doanh'],['s-1-88408','Chuyên viên'],['s-23-119413','TP Nghiệp vụ'],['s-1-90695','Tùy chỉnh']]},
-  {n:'SLA, tải việc theo người, cờ rủi ro', why:'Yêu cầu mới ở họp 16/12, DIP chưa có.', s:[['s-23-119413','Trang chủ TP Nghiệp vụ']]},
+  {n:'Trang chủ "Việc của tôi" theo vai trò, tùy chỉnh trang chủ', v1:'A-08', why:'DIP không có trang chủ. V1 vào thẳng danh sách hợp đồng.', s:[['s-1-87649','NV kinh doanh'],['s-1-88408','Chuyên viên'],['s-23-119413','TP Nghiệp vụ'],['s-1-90695','Tùy chỉnh']]},
+  {n:'SLA, tải việc theo người, cờ rủi ro', v1:'E-16', why:'Yêu cầu mới ở họp 16/12, DIP chưa có.', s:[['s-23-119413','Trang chủ TP Nghiệp vụ']]},
   {n:'Cấu hình quy trình: bước, hạn xử lý, tình trạng', why:'DIP dùng tình trạng cố định.', s:[['s-1-89027','Quy trình'],['s-1-91306','Tình trạng chứng thư']]},
   {n:'Tìm kiếm chung ở thanh trên', why:'DIP tìm trong từng danh sách.', s:[['s-19-35357','Tìm kiếm']]},
   {n:'Hồ sơ cá nhân: liên kết chữ ký số, cài đặt thông báo', why:'Đổi mật khẩu vẫn có ở V1 (A-02).', s:[['s-19-39005','Hồ sơ cá nhân']]},
@@ -665,10 +703,10 @@ const EXCL = [
   {n:'Bàn giao khi khách chưa thanh toán đủ, duyệt ngoại lệ', why:'Luồng PO đề xuất.', s:[['s-19-43575','Chọn lý do'],['s-19-45419','Duyệt ngoại lệ']]},
   {n:'Luồng thanh lý hợp đồng có kiểm tra điều kiện', why:'DIP in biên bản thanh lý và đặt hợp đồng Hoàn thành (I-03, E-05).', s:[['s-19-48495','Thanh lý']]},
   {n:'Theo dõi cập nhật CSDL quốc gia về giá', law:1, why:'NĐ 85/2024 (câu 8).', s:[['s-22-113666','CSDL giá']]},
-  {n:'Báo cáo quản trị tháng cho Ban giám đốc', why:'DIP chưa có.', s:[['s-22-113215','Báo cáo quản trị']]},
+  {n:'Báo cáo quản trị tháng cho Ban giám đốc', v1:'K-06', why:'DIP chưa có.', s:[['s-22-113215','Báo cáo quản trị']]},
   {n:'Phụ lục III danh sách thẩm định viên', law:1, why:'TT 38/2024 (câu 12).', s:[['s-1-19977','Phụ lục III']]},
   {n:'Xuất hồ sơ cho đoàn kiểm tra', why:'DIP chưa có.', s:[['s-22-114117','Xuất hồ sơ']]},
-  {n:'App điện thoại (21 màn)', why:'DIP không có app; bản web dùng được trên điện thoại.', s:[['s-1-91136','Đăng nhập'],['s-1-91915','Việc của tôi'],['s-1-92988','Khảo sát']]},
+  {n:'App điện thoại (21 màn)', v1:'A-12', why:'DIP không có app; bản web dùng được trên điện thoại.', s:[['s-1-91136','Đăng nhập'],['s-1-91915','Việc của tôi'],['s-1-92988','Khảo sát']]},
   {n:'Mã khách hàng nội bộ dạng KH000123', why:'DIP dùng số CCCD hoặc MST làm mã (câu 14).', s:[['s-1-18422','Thêm khách hàng']]},
   {n:'Cơ sở giá trị, bên sử dụng kết quả, hiệu lực chứng thư ngay trên hợp đồng', why:'DIP nhập ở chứng thư (câu 25, 31).', s:[['s-1-8292','Thêm hợp đồng']]}
 ];
@@ -773,7 +811,24 @@ const LINKS = [
   ['J-06','K-04','thu chi'],
   ['L-02','L-03','danh sách nhận của chiến dịch'],
   ['L-03','L-04','kết quả gửi'],
-  ['L-03','L-05','mẫu chúc mừng']
+  ['L-03','L-05','mẫu chúc mừng'],
+  /* Dòng mới 21/12 */
+  ['E-06','A-08','việc được giao'],
+  ['B-02','A-08','việc sắp tới hạn trong ngày'],
+  ['E-16','A-08','hạn xử lý, cờ rủi ro'],
+  ['A-05','A-12','thông báo đẩy lên điện thoại'],
+  ['A-13','E-02','số hợp đồng tự sinh'],
+  ['A-14','E-03','loại tiền'],
+  ['A-14','H-02','ngoại tệ và tỷ giá'],
+  ['E-06','E-16','việc đã giao cho từng người'],
+  ['E-16','A-05','nhắc sắp tới hạn, quá hạn'],
+  ['G-01','G-13','vị trí, loại tài sản'],
+  ['G-13','G-04','cảnh báo đơn giá lệch biên độ'],
+  ['J-07','J-06','tài khoản của giao dịch thu chi'],
+  ['E-03','J-08','giá trị, VAT của hợp đồng'],
+  ['E-03','K-09','doanh thu của hợp đồng'],
+  ['K-09','K-02','doanh số đã chốt'],
+  ['K-10','K-06','nội dung chọn vào báo cáo']
 ];
 /* Dòng dùng chung cho mọi phần, hoặc chỉ nằm trong một hồ sơ */
 const REL_NOTE = {
@@ -785,7 +840,8 @@ const REL_NOTE = {
   'E-05':'Nằm trong hồ sơ hợp đồng.',
   'E-07':'Nằm trong hồ sơ hợp đồng.',
   'E-08':'Nằm trong hồ sơ hợp đồng.',
-  'E-14':'Chưa rõ, chờ Value trả lời.'
+  'E-14':'Chưa rõ, chờ Value trả lời.',
+  'K-10':'Lấy nội dung từ mọi phần để ghép thành báo cáo.'
 };
 
 const KEY = 'vng-value-v1-phan-hoi';
@@ -801,6 +857,7 @@ function progress(){ document.getElementById('progress').innerHTML = `Đã phả
 const FILTERS = [
   {k:'all', t:'Tất cả', f:()=>true},
   {k:'st', t:'Cần Value xác nhận', f:x=>!!x.st},
+  {k:'nw', t:'Mới thêm 21/12', f:x=>!!x.nw},
   {k:'todo', t:'Chưa phản hồi', f:x=>!hasFb(x.c)}
 ];
 let cur = 'all', term = '';
@@ -829,8 +886,9 @@ function rel(c){
 function kpis(){
   const items = [
     ['', F.length, 'tính năng V1'],
+    ['', F.filter(x=>x.nw).length, 'dòng mới thêm 21/12'],
     ['', F.filter(x=>x.st).length, 'cần Value xác nhận'],
-    ['', EXCL.length, 'phần bổ sung không làm ở V1']
+    ['', EXCL.filter(x=>!x.v1).length, 'phần bổ sung không làm ở V1']
   ];
   document.getElementById('kpis').innerHTML = items.map(([c,v,t])=>`<div class="kpi ${c}"><b>${v}</b><span>${t}</span></div>`).join('');
 }
@@ -848,10 +906,10 @@ function fbCtl(c, ph){
 function row(x){
   return `<tr data-code="${x.c}" id="r-${x.c}" class="${hasFb(x.c)?'has-fb':''}">
     <td class="code">${x.c}</td>
-    <td class="feat"><div class="name">${esc(x.n)}</div><div class="desc">${esc(x.d)}</div></td>
+    <td class="feat"><div class="name">${esc(x.n)}${x.nw?'<span class="tag nw">Mới · Value bổ sung</span>':''}</div><div class="desc">${esc(x.d)}</div></td>
     <td class="src">${x.src.map(s=>`<span>${esc(s)}</span>`).join('')}</td>
     <td class="rel archonly">${rel(x.c)}</td>
-    <td class="demo">${chips(x.s).replace('<div class="chips">','<div class="chips" style="margin-top:0">')}${x.extra?`<div class="extra"><b>Demo vẽ thêm (không làm V1):</b> ${esc(x.extra)}</div>`:''}</td>
+    <td class="demo">${x.s.length?'':'<div class="extra" style="margin-top:0">Chưa vẽ trên demo.</div>'}${chips(x.s).replace('<div class="chips">','<div class="chips" style="margin-top:0">')}${x.extra?`<div class="extra"><b>Demo vẽ thêm (không làm V1):</b> ${esc(x.extra)}</div>`:''}</td>
     <td class="fb">${x.st?`<span class="tag st">Cần Value xác nhận</span><div class="q">${esc(x.st)}</div>`:''}${fbCtl(x.c, x.st?'Trả lời câu hỏi…':'Ghi chú (nếu có)…')}</td>
   </tr>`;
 }
@@ -884,7 +942,7 @@ function renderExcl(){
     <tbody>${EXCL.map((x,i)=>`<tr>
       <td class="code">${i+1}</td>
       <td class="feat"><div class="name">${esc(x.n)}</div>${x.law?'<span class="tag law">Pháp lý</span>':''}</td>
-      <td class="why">${esc(x.why)}</td>
+      <td class="why">${esc(x.why)}${x.v1?`<div style="margin-top:6px"><a class="tag nw" href="#r-${x.v1}">Value muốn có, đã thêm vào V1: ${x.v1}</a></div>`:''}</td>
       <td class="demo">${chips(x.s)}</td>
       <td class="fbx"><label><input type="checkbox" class="xwant" data-i="${i+1}"${(fb.excl[i+1]||{}).want?' checked':''}> Muốn có ở V1</label><textarea class="fbnote xnote" data-i="${i+1}" rows="1" placeholder="Lý do (nếu có)…" aria-label="Lý do mục ${i+1}">${esc((fb.excl[i+1]||{}).t||'')}</textarea></td>
     </tr>`).join('')}</tbody></table>`;
