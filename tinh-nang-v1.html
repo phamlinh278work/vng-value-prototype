@@ -267,7 +267,7 @@ tr.flash td{animation:flash 1.6s ease-out}
         <li>Tính năng nào <b>không còn dùng</b>, hoặc DIP đang có mà danh sách <b>còn thiếu</b>.</li>
         <li>Trả lời các dòng <b>"Cần Value xác nhận"</b>. "Câu N" là số câu trong file câu hỏi gửi kèm.</li>
         <li>Ghi phản hồi ngay trong bảng, xong bấm <b>Tải phản hồi</b> và gửi về Linh <b>trước 16h thứ 6, 18/12</b>. Anh Hoàng Anh là đầu mối tổng hợp.</li>
-        <li><b>Cập nhật 17/12:</b> thêm 11 dòng theo phản hồi đợt 1 của Value. Bấm lọc <b>"Mới thêm 17/12"</b> để xem và cho ý kiến.</li>
+        <li><b>Cập nhật 17/12:</b> thêm 10 dòng theo phản hồi đợt 1 của Value. Bấm lọc <b>"Mới thêm 17/12"</b> để xem và cho ý kiến.</li>
       </ul>
       <p style="margin-top:8px">Demo vẽ rộng hơn V1: danh sách cuối trang là phần bổ sung, <b>không làm ở V1</b>. <a href="https://phamlinh278work.github.io/vng-value-prototype/#s-19-33725" target="_blank" rel="noopener">Xem các luồng đề xuất ↗</a></p>
     </div>
@@ -403,9 +403,6 @@ const F = [
   {c:'A-08', nw:1, n:'Trang chủ "Việc của tôi" theo vai trò', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
    d:'Mở phần mềm là thấy việc cần làm theo vai trò (nhân viên kinh doanh, chuyên viên, Trưởng phòng Nghiệp vụ), gồm mọi việc sắp tới hạn trong ngày, như giao diện DIP desktop; người dùng tùy chỉnh trang chủ.',
    s:[['s-1-87649','NV kinh doanh'],['s-1-88408','Chuyên viên'],['s-23-119413','TP Nghiệp vụ'],['s-1-90695','Tùy chỉnh']]},
-  {c:'A-12', nw:1, n:'Dùng trên điện thoại như app', src:['Value bổ sung 17/12'],
-   d:'Bản web cài lên điện thoại như một app, không qua kho ứng dụng; nhận thông báo đẩy (lịch hẹn, việc được giao, việc sắp tới hạn), có thể gửi kèm về email.',
-   s:[['s-1-91136','Đăng nhập'],['s-1-91915','Việc của tôi'],['s-1-92988','Khảo sát']]},
   {c:'A-13', nw:1, n:'Tham số mã tự tăng: mã hợp đồng, mã CT', src:['Value bổ sung 17/12'],
    d:'Khai báo quy tắc sinh mã tự tăng: mã hợp đồng (hiện dạng VYYMM####), mã CT.',
    s:[], st:'"Mã CT" là mã chứng thư hay mã chứng từ? Tính năng này có ở DIP desktop hay DIP web?'},
@@ -517,7 +514,7 @@ const F = [
    d:'Nút "HỦY HĐ EXCEL" trên danh sách hợp đồng.',
    s:[], st:'Trên DIP web nút này bị ẩn nhãn. Value dùng nút này để làm gì?'},
   {c:'E-16', nw:1, n:'Hạn xử lý (SLA), tải việc theo người, cờ rủi ro', src:['DIP desktop · theo Value', 'Value bổ sung 17/12'],
-   d:'Theo dõi hạn xử lý từng hồ sơ, tải việc của từng người, cờ rủi ro. Nâng cấp so với DIP: thông báo đẩy khi sắp tới hạn hoặc quá hạn (A-12).',
+   d:'Theo dõi hạn xử lý từng hồ sơ, tải việc của từng người, cờ rủi ro; nhắc khi hồ sơ sắp tới hạn hoặc quá hạn.',
    s:[['s-23-119413','Trang chủ TP Nghiệp vụ']]},
 
   /* F. Lịch hẹn */
@@ -706,7 +703,7 @@ const EXCL = [
   {n:'Báo cáo quản trị tháng cho Ban giám đốc', v1:'K-06', why:'DIP chưa có.', s:[['s-22-113215','Báo cáo quản trị']]},
   {n:'Phụ lục III danh sách thẩm định viên', law:1, why:'TT 38/2024 (câu 12).', s:[['s-1-19977','Phụ lục III']]},
   {n:'Xuất hồ sơ cho đoàn kiểm tra', why:'DIP chưa có.', s:[['s-22-114117','Xuất hồ sơ']]},
-  {n:'App điện thoại (21 màn)', v1:'A-12', why:'DIP không có app; bản web dùng được trên điện thoại.', s:[['s-1-91136','Đăng nhập'],['s-1-91915','Việc của tôi'],['s-1-92988','Khảo sát']]},
+  {n:'App điện thoại (21 màn)', why:'DIP không có app; bản web dùng được trên điện thoại.', s:[['s-1-91136','Đăng nhập'],['s-1-91915','Việc của tôi'],['s-1-92988','Khảo sát']]},
   {n:'Mã khách hàng nội bộ dạng KH000123', why:'DIP dùng số CCCD hoặc MST làm mã (câu 14).', s:[['s-1-18422','Thêm khách hàng']]},
   {n:'Cơ sở giá trị, bên sử dụng kết quả, hiệu lực chứng thư ngay trên hợp đồng', why:'DIP nhập ở chứng thư (câu 25, 31).', s:[['s-1-8292','Thêm hợp đồng']]}
 ];
@@ -816,7 +813,6 @@ const LINKS = [
   ['E-06','A-08','việc được giao'],
   ['B-02','A-08','việc sắp tới hạn trong ngày'],
   ['E-16','A-08','hạn xử lý, cờ rủi ro'],
-  ['A-05','A-12','thông báo đẩy lên điện thoại'],
   ['A-13','E-02','số hợp đồng tự sinh'],
   ['A-14','E-03','loại tiền'],
   ['A-14','H-02','ngoại tệ và tỷ giá'],
