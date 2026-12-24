@@ -4,6 +4,8 @@ Bản bấm thử giao diện và luồng nghiệp vụ của phần mềm quả
 
 **Mở bản thử:** https://phamlinh278work.github.io/vng-value-prototype/
 
+**Bản nội bộ có bình luận (từ 24/12/2026):** https://phamlinh278work.github.io/vng-value-prototype/noi-bo.html — cùng các màn như bản thử, thêm cột bình luận: ghim góp ý vào đúng chỗ trên từng màn, trả lời, đánh dấu đã xử lý. Cần mã truy cập do nhóm dự án gửi kèm link. Các nút mở màn trên trang danh sách tính năng V1 dẫn vào bản này.
+
 **Bản 17/12/2026 (bản đầu đã gửi Value, trước đợt sửa 21/12 và 22/12):** https://phamlinh278work.github.io/vng-value-prototype/ban-17-12.html
 
 Đây là bản bấm chuyển màn để góp ý thiết kế, chưa phải phần mềm thật:
@@ -49,6 +51,7 @@ Thanh dưới có 5 mục: Việc của tôi, Hợp đồng, Quét QR, Thông b�
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `index.html` | Bản bấm thử, một file, mở được không cần mạng |
+| `noi-bo.html` | Bản nội bộ: mở `index.html` bên trong và thêm cột bình luận theo từng màn (lưu ở Google Sheet của nhóm dự án) |
 | `ban-17-12.html` | Bản bấm thử ngày 17/12/2026 (318 màn), giữ nguyên để so sánh |
 | `docs/design-kit.md` | Tóm tắt design system: màu, chữ, khoảng cách, component |
 | `docs/figma-screen-kit.md` | Quy ước và bộ hàm dựng màn hình trong Figma |

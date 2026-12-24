@@ -282,7 +282,7 @@ tr.flash td{animation:flash 1.6s ease-out}
         <li><b>Cập nhật 17/12:</b> thêm 10 dòng theo phản hồi đợt 1 của Value. Bấm lọc <b>"Mới thêm 17/12"</b> để xem và cho ý kiến.</li>
         <li><b>Cập nhật 22/12:</b> demo sửa theo bộ hướng dẫn sử dụng (124 màn sửa, 38 màn mới); thêm 6 dòng mới và ghi phần đã sửa ở từng dòng. Bấm lọc <b>"Cập nhật 22/12"</b> để xem; nhờ Value xác nhận các chỗ ghi <b>(đề xuất)</b>.</li>
       </ul>
-      <p style="margin-top:8px">Demo vẽ rộng hơn V1: danh sách cuối trang là phần bổ sung, <b>không làm ở V1</b>. <a href="https://phamlinh278work.github.io/vng-value-prototype/#s-19-33725" target="_blank" rel="noopener">Xem các luồng đề xuất ↗</a></p>
+      <p style="margin-top:8px">Demo vẽ rộng hơn V1: danh sách cuối trang là phần bổ sung, <b>không làm ở V1</b>. <a href="https://phamlinh278work.github.io/vng-value-prototype/noi-bo.html#s-19-33725" target="_blank" rel="noopener">Xem các luồng đề xuất ↗</a></p>
     </div>
   </section>
 
@@ -329,7 +329,7 @@ tr.flash td{animation:flash 1.6s ease-out}
     <span class="spacer"></span>
     <button class="btn" id="arch-toggle" type="button" aria-pressed="false" title="Sơ đồ các nhóm tính năng và cột liên hệ giữa các tính năng">Cấu trúc hệ thống</button>
     <button class="btn" type="button" onclick="window.print()">In</button>
-    <a class="btn" id="demo" target="_blank" rel="noopener">Mở demo ↗</a>
+    <a class="btn" id="demo" target="_blank" rel="noopener" title="Bản demo nội bộ: xem từng màn và ghim bình luận">Mở demo (có bình luận) ↗</a>
   </div>
 
   <main id="list"></main>
@@ -348,7 +348,8 @@ tr.flash td{animation:flash 1.6s ease-out}
 </div>
 
 <script>
-const DEMO = 'https://phamlinh278work.github.io/vng-value-prototype/';
+// Bản demo nội bộ có bình luận theo từng màn (24/12/2026); bản index.html giữ nguyên, không có bình luận.
+const DEMO = 'https://phamlinh278work.github.io/vng-value-prototype/noi-bo.html';
 
 const GROUPS = [
   {id:'A', name:'Hệ thống và người dùng'},
@@ -877,7 +878,7 @@ let cur = 'all', term = '';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
-const chips = s => s.length ? `<div class="chips">${s.map(([id,l])=>`<a class="chip" href="${DEMO}#${id}" target="_blank" rel="noopener" title="Mở màn này trên demo">${esc(l)}</a>`).join('')}</div>` : '';
+const chips = s => s.length ? `<div class="chips">${s.map(([id,l])=>`<a class="chip" href="${DEMO}#${id}" target="_blank" rel="noopener" title="Mở màn này trên demo nội bộ để xem và bình luận">${esc(l)}</a>`).join('')}</div>` : '';
 const chips22 = s => s && s.length ? `<div class="newlab">Màn mới 22/12</div>${chips(s).replace(/class="chip"/g,'class="chip new"').replace(/title="Mở màn này trên demo"/g,'title="Màn mới 22/12: mở trên demo"')}` : '';
 
 
