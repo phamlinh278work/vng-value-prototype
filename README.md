@@ -4,6 +4,8 @@ Bản bấm thử giao diện và luồng nghiệp vụ của phần mềm quả
 
 **Mở bản thử:** https://phamlinh278work.github.io/vng-value-prototype/
 
+**Bản 17/12/2026 (bản đầu đã gửi Value, trước đợt sửa 21/12 và 22/12):** https://phamlinh278work.github.io/vng-value-prototype/ban-17-12.html
+
 Đây là bản bấm chuyển màn để góp ý thiết kế, chưa phải phần mềm thật:
 
 - Ô nhập chưa gõ được, bấm Lưu luôn đi theo nhánh thành công.
@@ -47,6 +49,7 @@ Thanh dưới có 5 mục: Việc của tôi, Hợp đồng, Quét QR, Thông b�
 | Đường dẫn | Nội dung |
 | --- | --- |
 | `index.html` | Bản bấm thử, một file, mở được không cần mạng |
+| `ban-17-12.html` | Bản bấm thử ngày 17/12/2026 (318 màn), giữ nguyên để so sánh |
 | `docs/design-kit.md` | Tóm tắt design system: màu, chữ, khoảng cách, component |
 | `docs/figma-screen-kit.md` | Quy ước và bộ hàm dựng màn hình trong Figma |
 | `assets/logo/` | Logo VNG Value |
