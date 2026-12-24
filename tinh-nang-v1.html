@@ -73,6 +73,8 @@ td.why .tag.nw{margin-left:0}
 .tag.up{background:var(--blue-soft);color:var(--blue)}
 .upd{margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--ink-2);border-left:2px solid var(--blue);padding:1px 0 1px 8px}
 .upd .tag{margin-right:6px}
+td.feat .qst{margin-top:6px;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+td.feat .qst .tag{margin-right:6px}
 td.demo .newlab{margin-top:6px;font-size:11.5px;font-weight:600;color:var(--blue)}
 td.demo > .newlab:first-child{margin-top:0}
 .chip.new{border-color:color-mix(in srgb,var(--blue) 50%,transparent);background:var(--blue-soft)}
@@ -276,7 +278,7 @@ tr.flash td{animation:flash 1.6s ease-out}
       <ul>
         <li>Tính năng nào <b>không còn dùng</b>, hoặc DIP đang có mà danh sách <b>còn thiếu</b>.</li>
         <li>Trả lời các dòng <b>"Cần Value xác nhận"</b>. "Câu N" là số câu trong file câu hỏi gửi kèm.</li>
-        <li>Ghi phản hồi ngay trong bảng, xong bấm <b>Tải phản hồi</b> và gửi về Linh. Anh Hoàng Anh là đầu mối tổng hợp.</li>
+        <li>Góp ý gửi về Linh; anh Hoàng Anh là đầu mối tổng hợp.</li>
         <li><b>Cập nhật 17/12:</b> thêm 10 dòng theo phản hồi đợt 1 của Value. Bấm lọc <b>"Mới thêm 17/12"</b> để xem và cho ý kiến.</li>
         <li><b>Cập nhật 22/12:</b> demo sửa theo bộ hướng dẫn sử dụng (124 màn sửa, 38 màn mới); thêm 6 dòng mới và ghi phần đã sửa ở từng dòng. Bấm lọc <b>"Cập nhật 22/12"</b> để xem; nhờ Value xác nhận các chỗ ghi <b>(đề xuất)</b>.</li>
       </ul>
@@ -318,22 +320,13 @@ tr.flash td{animation:flash 1.6s ease-out}
       </div>
     </div>
     <div class="base"><span>Dùng chung cho mọi phần:</span><a class="blk " href="#g-A" data-g="A"><b>A</b><span data-gname="A"></span><small data-cnt="A"></small></a><a class="blk " href="#g-B" data-g="B"><b>B</b><span data-gname="B"></span><small data-cnt="B"></small></a><a class="blk " href="#g-I" data-g="I"><b>I</b><span data-gname="I"></span><small data-cnt="I"></small></a></div>
-    <p class="archnote">Mối liên hệ do PO suy ra từ mô tả trong hợp đồng và bản DIP web. Chỗ nào sai hoặc thiếu, Value ghi vào cột "Phản hồi của Value" của dòng đó.</p>
-  </section>
-
-  <section class="fbbar" aria-label="Phản hồi">
-    <label for="who">Người góp ý</label>
-    <input id="who" type="text" placeholder="Họ tên, phòng ban" autocomplete="name">
-    <span class="hint">Ghi phản hồi ngay ở cột "Phản hồi của Value". Phản hồi tự lưu trên trình duyệt này. Ghi xong bấm <b>Tải phản hồi</b> rồi gửi file, hoặc <b>Sao chép</b> để dán vào chat.</span>
+    <p class="archnote">Mối liên hệ do PO suy ra từ mô tả trong hợp đồng và bản DIP web. Chỗ nào sai hoặc thiếu, Value báo lại để PO sửa.</p>
   </section>
 
   <div class="toolbar" role="toolbar" aria-label="Lọc danh sách">
     <div class="seg" id="seg"></div>
     <input class="search" id="q" type="search" placeholder="Tìm tính năng, mã, mục DIP…" aria-label="Tìm tính năng">
     <span class="spacer"></span>
-    <span class="progress" id="progress" aria-live="polite"></span>
-    <button class="btn" id="copy" type="button">Sao chép</button>
-    <button class="btn primary" id="csv" type="button">Tải phản hồi</button>
     <button class="btn" id="arch-toggle" type="button" aria-pressed="false" title="Sơ đồ các nhóm tính năng và cột liên hệ giữa các tính năng">Cấu trúc hệ thống</button>
     <button class="btn" type="button" onclick="window.print()">In</button>
     <a class="btn" id="demo" target="_blank" rel="noopener">Mở demo ↗</a>
@@ -341,20 +334,6 @@ tr.flash td{animation:flash 1.6s ease-out}
 
   <main id="list"></main>
   <div class="empty" id="empty">Không có tính năng nào khớp bộ lọc.</div>
-
-  <h2 class="section">Tính năng DIP đang có mà danh sách còn thiếu</h2>
-  <p class="section">Anh chị ghi thêm ở đây, mỗi dòng một tính năng.</p>
-  <section class="fbcard">
-    <div class="xhead"><span>Tính năng</span><span>Mô tả ngắn</span><span>Có ở</span><span></span></div>
-    <div id="xlist"></div>
-    <button class="btn" id="xadd" type="button">+ Thêm tính năng còn thiếu</button>
-  </section>
-
-  <h2 class="section">Góp ý chung về demo</h2>
-  <p class="section">Màn nào chưa đúng nghiệp vụ, luồng nào chưa đúng cách Value đang làm, số liệu nào sai…</p>
-  <section class="fbcard">
-    <textarea class="fbnote" id="general" rows="5" placeholder="Ghi góp ý chung…"></textarea>
-  </section>
 
   <h2 class="section">Có trên demo nhưng là phần bổ sung, không đưa vào V1</h2>
   <p class="section">DIP không có các phần dưới đây. Demo vẽ để Value xem trước; V1 không làm. Mục gắn nhãn <span class="tag law">Pháp lý</span> liên quan quy định hiện hành: Value và pháp chế cho ý kiến có cần làm sớm hơn không.</p>
@@ -737,8 +716,6 @@ const EXCL = [
   {n:'Cơ sở giá trị, bên sử dụng kết quả, hiệu lực chứng thư ngay trên hợp đồng', why:'DIP nhập ở chứng thư (câu 25, 31).', s:[['s-1-8292','Thêm hợp đồng']]}
 ];
 
-/* Phản hồi: lưu trên trình duyệt (localStorage) */
-
 /* Liên hệ giữa các tính năng: [từ, sang, dữ liệu đi qua]. Cột "Liên hệ" sinh từ danh sách này, nên hai chiều luôn khớp. */
 const LINKS = [
   ['B-01','A-02','nhân viên được cấp tài khoản'],
@@ -890,22 +867,11 @@ const REL_NOTE = {
   'K-10':'Áp cho mọi báo cáo và danh sách: lọc theo mọi trường, chọn cột, xuất Excel.'
 };
 
-const KEY = 'vng-value-v1-phan-hoi';
-let fb; try { fb = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { fb = {}; }
-fb.rows = fb.rows || {}; fb.excl = fb.excl || {}; fb.extra = fb.extra || []; fb.general = fb.general || ''; fb.who = fb.who || '';
-const OPTS = [['ok','Đúng'],['fix','Cần sửa'],['drop','Không dùng']];
-const OPT_T = Object.fromEntries(OPTS);
-const SRC_OPTS = ['', 'DIP desktop', 'DIP web', 'Cả hai', 'Không rõ'];
-const hasFb = c => { const r = fb.rows[c]; return !!(r && (r.v || (r.t||'').trim())); };
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(fb)); } catch(e) {} progress(); seg(); }
-function progress(){ document.getElementById('progress').innerHTML = `Đã phản hồi <b>${F.filter(x=>hasFb(x.c)).length}</b>/${F.length}`; }
-
 const FILTERS = [
   {k:'all', t:'Tất cả', f:()=>true},
   {k:'st', t:'Cần Value xác nhận', f:x=>!!x.st},
   {k:'nw', t:'Mới thêm 17/12', f:x=>!!x.nw},
-  {k:'u22', t:'Cập nhật 22/12', f:x=>!!(x.u||x.nw2)},
-  {k:'todo', t:'Chưa phản hồi', f:x=>!hasFb(x.c)}
+  {k:'u22', t:'Cập nhật 22/12', f:x=>!!(x.u||x.nw2)}
 ];
 let cur = 'all', term = '';
 
@@ -947,19 +913,13 @@ function seg(){
     `<button type="button" data-k="${o.k}" class="${o.k===cur?'on':''}" aria-pressed="${o.k===cur}">${o.t} <b>${F.filter(o.f).length}</b></button>`).join('');
 }
 
-function fbCtl(c, ph){
-  const r = fb.rows[c] || {};
-  return `<div class="fbopts" data-key="${c}" role="group" aria-label="Đánh giá ${c}">${OPTS.map(([v,l])=>`<button type="button" class="fbopt${r.v===v?' on':''}" data-v="${v}" aria-pressed="${r.v===v}">${l}</button>`).join('')}</div><textarea class="fbnote" data-key="${c}" rows="1" placeholder="${ph}" aria-label="Ghi chú ${c}">${esc(r.t||'')}</textarea>`;
-}
-
 function row(x){
-  return `<tr data-code="${x.c}" id="r-${x.c}" class="${hasFb(x.c)?'has-fb':''}">
+  return `<tr data-code="${x.c}" id="r-${x.c}">
     <td class="code">${x.c}</td>
-    <td class="feat"><div class="name">${esc(x.n)}${x.nw?'<span class="tag nw">Mới · Value bổ sung</span>':''}${x.nw2?'<span class="tag nw2">Mới · 22/12</span>':''}</div><div class="desc">${esc(x.d)}</div>${x.u?`<div class="upd"><span class="tag up">Cập nhật 22/12</span>${esc(x.u)}</div>`:''}</td>
+    <td class="feat"><div class="name">${esc(x.n)}${x.nw?'<span class="tag nw">Mới · Value bổ sung</span>':''}${x.nw2?'<span class="tag nw2">Mới · 22/12</span>':''}</div><div class="desc">${esc(x.d)}</div>${x.u?`<div class="upd"><span class="tag up">Cập nhật 22/12</span>${esc(x.u)}</div>`:''}${x.st?`<div class="qst"><span class="tag st">Cần Value xác nhận</span>${esc(x.st)}</div>`:''}</td>
     <td class="src">${x.src.map(s=>`<span>${esc(s)}</span>`).join('')}</td>
     <td class="rel archonly">${rel(x.c)}</td>
     <td class="demo">${x.s.length||(x.s22||[]).length?'':'<div class="extra" style="margin-top:0">Chưa vẽ trên demo.</div>'}${chips(x.s).replace('<div class="chips">','<div class="chips" style="margin-top:0">')}${chips22(x.s22)}${x.extra?`<div class="extra"><b>Demo vẽ thêm (không làm V1):</b> ${esc(x.extra)}</div>`:''}</td>
-    <td class="fb">${x.st?`<span class="tag st">Cần Value xác nhận</span><div class="q">${esc(x.st)}</div>`:''}${fbCtl(x.c, x.st?'Trả lời câu hỏi…':'Ghi chú (nếu có)…')}</td>
   </tr>`;
 }
 
@@ -977,7 +937,7 @@ function render(){
     return `<section class="group" id="g-${g.id}">
       <div class="ghead"><h3>${g.id}. ${esc(g.name)}</h3><span class="gcount">${cnt}</span></div>
       <table>
-        <thead><tr><th>Mã</th><th>Tính năng (như DIP đang có)</th><th>Có trong DIP</th><th class="archonly">Liên hệ với thành phần khác</th><th>Màn demo</th><th>Phản hồi của Value</th></tr></thead>
+        <thead><tr><th>Mã</th><th>Tính năng (như DIP đang có)</th><th>Có trong DIP</th><th class="archonly">Liên hệ với thành phần khác</th><th>Màn demo</th></tr></thead>
         <tbody>${rows.map(row).join('')}</tbody>
       </table>
     </section>`;
@@ -987,75 +947,13 @@ function render(){
 
 function renderExcl(){
   document.getElementById('excl').innerHTML = `<table>
-    <thead><tr><th>#</th><th>Phần bổ sung trên demo</th><th>Vì sao không vào V1</th><th>Xem trên demo</th><th>Value muốn có ở V1?</th></tr></thead>
+    <thead><tr><th>#</th><th>Phần bổ sung trên demo</th><th>Vì sao không vào V1</th><th>Xem trên demo</th></tr></thead>
     <tbody>${EXCL.map((x,i)=>`<tr>
       <td class="code">${i+1}</td>
       <td class="feat"><div class="name">${esc(x.n)}</div>${x.law?'<span class="tag law">Pháp lý</span>':''}</td>
       <td class="why">${esc(x.why)}${x.u?`<div class="upd"><span class="tag up">Cập nhật 22/12</span>${esc(x.u)}</div>`:''}${x.v1?`<div style="margin-top:6px"><a class="tag nw" href="#r-${x.v1}">Value muốn có, đã thêm vào V1: ${x.v1}</a></div>`:''}</td>
       <td class="demo">${chips(x.s)}</td>
-      <td class="fbx"><label><input type="checkbox" class="xwant" data-i="${i+1}"${(fb.excl[i+1]||{}).want?' checked':''}> Muốn có ở V1</label><textarea class="fbnote xnote" data-i="${i+1}" rows="1" placeholder="Lý do (nếu có)…" aria-label="Lý do mục ${i+1}">${esc((fb.excl[i+1]||{}).t||'')}</textarea></td>
     </tr>`).join('')}</tbody></table>`;
-}
-
-function renderX(){
-  const el = document.getElementById('xlist');
-  el.innerHTML = fb.extra.length ? fb.extra.map((x,i)=>`<div class="xrow">
-      <input data-i="${i}" data-f="n" value="${esc(x.n||'')}" placeholder="Tên tính năng" aria-label="Tên tính năng ${i+1}">
-      <input data-i="${i}" data-f="d" value="${esc(x.d||'')}" placeholder="Mô tả ngắn, đang dùng thế nào" aria-label="Mô tả ${i+1}">
-      <select data-i="${i}" data-f="src" aria-label="Có ở ${i+1}">${SRC_OPTS.map(o=>`<option value="${o}"${(x.src||'')===o?' selected':''}>${o||'Có ở…'}</option>`).join('')}</select>
-      <button type="button" class="xdel" data-i="${i}" title="Xóa dòng này" aria-label="Xóa dòng ${i+1}">×</button>
-    </div>`).join('') : '<p class="xempty">Chưa có dòng nào.</p>';
-}
-
-function download(name, text){
-  const blob = new Blob(['﻿' + text], {type:'text/csv;charset=utf-8'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
-}
-
-function csv(){
-  const q = v => '"' + String(v??'').replace(/"/g,'""') + '"';
-  const L = [];
-  L.push([q('Phản hồi danh sách tính năng V1 · VNG Value')].join(','));
-  L.push([q('Người góp ý'), q(fb.who)].join(','));
-  L.push([q('Thời điểm tải'), q(new Date().toLocaleString('vi-VN'))].join(','));
-  L.push('');
-  L.push(['Mã','Nhóm','Tính năng','Có trong DIP','Cập nhật 22/12',...(archOn()?['Liên hệ với thành phần khác']:[]),'Câu hỏi cho Value','Đánh giá','Ghi chú / trả lời','Màn demo'].map(q).join(','));
-  F.forEach(x=>{
-    const g = GROUPS.find(g=>x.c.startsWith(g.id+'-')); const r = fb.rows[x.c] || {};
-    L.push([x.c, g.name, x.n, x.src.join('; '), x.nw2?'Dòng mới 22/12':(x.u||''), ...(archOn()?[relText(x.c)]:[]), x.st||'', OPT_T[r.v]||'', r.t||'', [...x.s, ...(x.s22||[]).map(([id,l])=>[id,'Mới 22/12 · '+l])].map(([id,l])=>`${l}: ${DEMO}#${id}`).join(' | ')].map(q).join(','));
-  });
-  L.push('');
-  L.push(['Tính năng còn thiếu','Mô tả','Có ở'].map(q).join(','));
-  fb.extra.filter(x=>(x.n||x.d||'').trim()).forEach(x=>L.push([x.n||'', x.d||'', x.src||''].map(q).join(',')));
-  L.push('');
-  L.push(['#','Phần bổ sung (không vào V1)','Value muốn có ở V1','Lý do'].map(q).join(','));
-  EXCL.forEach((x,i)=>{ const r = fb.excl[i+1] || {}; L.push([`X-${i+1}`, x.n, r.want?'Có':'', r.t||''].map(q).join(',')); });
-  L.push('');
-  L.push([q('Góp ý chung'), q(fb.general)].join(','));
-  const who = (fb.who||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
-  download(`Phan_hoi_tinh_nang_V1${who?'_'+who:''}.csv`, L.join('\r\n'));
-}
-
-function summary(){
-  const out = [`Phản hồi danh sách tính năng V1${fb.who?' · '+fb.who:''}`];
-  const rows = F.filter(x=>hasFb(x.c));
-  if(rows.length){ out.push(''); rows.forEach(x=>{ const r = fb.rows[x.c]; out.push(`${x.c} ${x.n}: ${[OPT_T[r.v], (r.t||'').trim()].filter(Boolean).join(' — ')}`); }); }
-  const ex = fb.extra.filter(x=>(x.n||x.d||'').trim());
-  if(ex.length){ out.push('', 'Tính năng còn thiếu:'); ex.forEach(x=>out.push(`- ${x.n||'(chưa đặt tên)'}${x.d?': '+x.d:''}${x.src?' ('+x.src+')':''}`)); }
-  const want = EXCL.map((x,i)=>[x,fb.excl[i+1]||{},i+1]).filter(([,r])=>r.want||(r.t||'').trim());
-  if(want.length){ out.push('', 'Phần bổ sung:'); want.forEach(([x,r,i])=>out.push(`- X-${i} ${x.n}: ${[r.want?'Muốn có ở V1':'', (r.t||'').trim()].filter(Boolean).join(' — ')}`)); }
-  if(fb.general.trim()){ out.push('', 'Góp ý chung:', fb.general.trim()); }
-  return out.join('\n');
-}
-
-async function copySummary(){
-  const text = summary(); const btn = document.getElementById('copy');
-  try { await navigator.clipboard.writeText(text); }
-  catch(e){ const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-  btn.textContent = 'Đã sao chép'; setTimeout(()=>btn.textContent = 'Sao chép', 1800);
 }
 
 document.getElementById('seg').addEventListener('click', e=>{
@@ -1063,43 +961,6 @@ document.getElementById('seg').addEventListener('click', e=>{
   cur = b.dataset.k; seg(); render();
 });
 document.getElementById('q').addEventListener('input', e=>{ term = e.target.value; render(); });
-document.getElementById('csv').addEventListener('click', csv);
-document.getElementById('copy').addEventListener('click', copySummary);
-
-const markRow = c => { const tr = document.querySelector(`tr[data-code="${c}"]`); if(tr) tr.classList.toggle('has-fb', hasFb(c)); };
-document.getElementById('list').addEventListener('click', e=>{
-  const b = e.target.closest('.fbopt'); if(!b) return;
-  const c = b.parentElement.dataset.key; const r = fb.rows[c] = fb.rows[c] || {};
-  r.v = r.v === b.dataset.v ? '' : b.dataset.v;
-  b.parentElement.querySelectorAll('.fbopt').forEach(o=>{ const on = o.dataset.v === r.v; o.classList.toggle('on', on); o.setAttribute('aria-pressed', on); });
-  markRow(c); save();
-});
-document.getElementById('list').addEventListener('input', e=>{
-  const t = e.target.closest('textarea.fbnote'); if(!t) return;
-  const c = t.dataset.key; (fb.rows[c] = fb.rows[c] || {}).t = t.value; markRow(c); save();
-});
-document.getElementById('excl').addEventListener('input', e=>{
-  const el = e.target; const i = el.dataset.i; if(!i) return;
-  const r = fb.excl[i] = fb.excl[i] || {};
-  if(el.classList.contains('xwant')) r.want = el.checked; else r.t = el.value;
-  save();
-});
-document.getElementById('xlist').addEventListener('input', e=>{
-  const el = e.target; if(el.dataset.f == null) return;
-  fb.extra[+el.dataset.i][el.dataset.f] = el.value; save();
-});
-document.getElementById('xlist').addEventListener('click', e=>{
-  const b = e.target.closest('.xdel'); if(!b) return;
-  fb.extra.splice(+b.dataset.i, 1); renderX(); save();
-});
-document.getElementById('xadd').addEventListener('click', ()=>{
-  fb.extra.push({n:'', d:'', src:''}); renderX(); save();
-  const ins = document.querySelectorAll('#xlist input[data-f="n"]'); if(ins.length) ins[ins.length-1].focus();
-});
-const gen = document.getElementById('general'); gen.value = fb.general;
-gen.addEventListener('input', ()=>{ fb.general = gen.value; save(); });
-const who = document.getElementById('who'); who.value = fb.who;
-who.addEventListener('input', ()=>{ fb.who = who.value; save(); });
 
 function showAll(){ if(cur!=='all' || term){ cur='all'; term=''; document.getElementById('q').value=''; seg(); render(); } }
 function goRow(c){
@@ -1139,7 +1000,7 @@ document.getElementById('arch-toggle').addEventListener('click', ()=>{
   if(archOn()) document.getElementById('cau-truc').scrollIntoView({behavior:'smooth', block:'start'});
 });
 
-kpis(); seg(); render(); renderExcl(); renderX(); progress();
+kpis(); seg(); render(); renderExcl();
 </script>
 </body>
 </html>
